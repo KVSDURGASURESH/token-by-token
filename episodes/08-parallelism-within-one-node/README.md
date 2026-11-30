@@ -1,30 +1,30 @@
 # Episode 08 — Parallelism within one node
 
-This package replays the reviewed aggregate evidence for a same-host comparison of two independent one-GPU replicas and one two-GPU tensor-parallel server. Both used two H100 SXM 80 GB GPUs in total, Qwen3-30B-A3B at BF16 and SGLang 0.5.23.
+This package replays the reviewed aggregate evidence for a same-host comparison of data parallelism (DP) and tensor parallelism (TP). Both used two H100 SXM 80 GB GPUs in total, Qwen3-30B-A3B at BF16 and SGLang 0.5.23.
 
 ## Layouts compared
 
-Two independent single-GPU replicas (data-parallel serving) were compared with one model group using tensor parallelism across two GPUs (TP size 2; TP2). These are two ways to use the same two-GPU budget:
+DP was compared with TP as two ways to use the same two-GPU budget:
 
-- The aggregate key `replicas` means two separately launched full-model engines, each configured with TP=1 and DP=1. Each GPU served different requests with its own queue and KV state; a least-outstanding-request gateway routed each request to one engine. This is request-level data-parallel serving, not a native single-process SGLang `--dp 2` launch.
-- The aggregate key `tp2` means one engine configured with TP=2 and DP=1: major model tensors were sharded across the two GPUs, and both GPUs cooperated on each request and generated token while exchanging intermediate results over the GPU interconnect.
+- DP used two independently launched full-model engines, each configured with TP=1 and DP=1. Each GPU served different requests with its own queue and KV state, and a least-outstanding-request gateway routed each request to one engine. This is request-level DP serving, not a native single-process SGLang `--dp 2` launch. The immutable aggregate key for this arm is `replicas`.
+- TP used one engine configured with TP=2 and DP=1: major model tensors were sharded across the two GPUs, and both GPUs cooperated on each request and generated tokens while exchanging intermediate results over the GPU interconnect. The immutable aggregate key for this arm is `tp2`.
 
-Data parallelism and tensor parallelism can be combined in other systems. This experiment compared only the two recorded layouts above. Communication time, bandwidth, transfer volume and collective counts were not measured, so the package does not attribute the observed latency difference to a specific communication mechanism.
+DP and TP can be combined in other systems. This experiment compared only the two recorded layouts above. Communication time, bandwidth, transfer volume and collective counts were not measured, so the package does not attribute the observed latency difference to a specific communication mechanism.
 
 ## What was measured
 
-The original study planned eight paired blocks and two separate communication-trace legs. Seven matched blocks completed. Block 8 is retained as supplementary evidence because its TP2 leg was interrupted; neither trace leg ran. The public headline is therefore descriptive and does not claim the predeclared eight-pair estimate or confidence interval.
+The original study planned eight paired blocks and two separate communication-trace legs. Seven matched blocks completed. Block 8 is retained as supplementary evidence because its TP leg was interrupted; neither trace leg ran. The public headline is therefore descriptive and does not claim the predeclared eight-pair estimate or confidence interval.
 
-Across the seven complete pairs, TP2's equal-weighted mean block-median visible TPOT was 0.750 ms/output token lower than the replicas result, a 17.7% reduction relative to the replicas mean. At 4 requests/s, TP2 passed the joint service targets in 7/7 matched windows and replicas passed 4/7. Both arms passed 7/7 at 0.5 and 2 requests/s.
+Across the seven complete pairs, TP's equal-weighted mean block-median visible TPOT was 0.750 ms/output token lower than the DP result, a 17.7% reduction relative to the DP mean. At 4 requests/s, TP passed the joint service targets in 7/7 matched windows and DP passed 4/7. Both arms passed 7/7 at 0.5 and 2 requests/s.
 
-These results apply to the recorded host, model, runtime, workload and static allocations. They do not show that tensor parallelism is universally better, and the unrun traces cannot attribute the latency difference to inter-GPU communication or any single mechanism.
+These results apply to the recorded host, model, runtime, workload and static allocations. They do not show that TP is universally better, and the unrun traces cannot attribute the latency difference to inter-GPU communication or any single mechanism.
 
 ## Workload and denominators
 
 - Inputs were measured at exactly 1,024 and 6,144 tokens. Mixed windows used a 75%/25% class mix.
 - Valid primary requests produced 512 measured output tokens. The request cap was also 512; that equality was observed here and is not assumed by the replay.
 - Isolated service used 32 requests per arm per block. Mixed load used 240-second windows at 0.5, 2 and 4 offered requests/s.
-- Mixed traffic was open loop with a 256-request client in-flight ceiling. That ceiling qualified client dispatch; it is separate from the servers' 32-request total runtime capacity. The replica gateway chose the least-outstanding server and alternated ties.
+- Mixed traffic was open loop with a 256-request client in-flight ceiling. That ceiling qualified client dispatch; it is separate from the servers' 32-request total runtime capacity. The DP gateway chose the least-outstanding server and alternated ties.
 - Each input class needed at least 95% of offers to jointly meet scheduled TTFT ≤2,000 ms, visible TPOT ≤50 ms/output token and largest visible gap ≤250 ms. Each window also required at least 99% valid completion.
 - The seven-pair primary population contains 22,288 offers and 22,283 valid requests. Five invalid mixed requests remain in offered and service denominators.
 - Incoming-request TTFT and visible streaming gaps are separate metrics. Qualified load and service-pass status are separate from client dispatch qualification.
