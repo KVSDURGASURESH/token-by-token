@@ -79,58 +79,60 @@
     {
       "id": "episode-9",
       "number": 9,
-      "title": "Parallelism across nodes",
-      "summary": "Test placement and communication costs on a documented multi-node network topology.",
-      "status": "planned",
-      "roadmapAnchor": "9-parallelism-across-nodes"
+      "title": "KV-cache quantization",
+      "summary": "Separate studies: the original Qwen3-8B/H100 run logged twice the KV slots but failed baseline quality; the Qwen3-32B/H200 follow-up scored 22/23/23/22 correct out of 64, with 0/32 sorting in every condition. No qualified optimization win is established.",
+      "status": "available",
+      "roadmapAnchor": "9-kv-cache-quantization",
+      "guide": "episodes/09-kv-cache-quantization/README.md",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; no quality-preserving benefit established"
     },
     {
       "id": "episode-10",
       "number": 10,
-      "title": "Slurm and Kubernetes orchestration",
-      "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
+      "title": "Parallelism across nodes",
+      "summary": "Preserved two-host study: compare TP2 within bridged NVLink against TP2 across InfiniBand using two hosts with two RTX A6000 GPUs each. Exact topology and provider availability remain unverified.",
       "status": "planned",
-      "roadmapAnchor": "10-slurm-and-kubernetes-orchestration"
+      "roadmapAnchor": "10-parallelism-across-nodes"
     },
     {
       "id": "episode-11",
       "number": 11,
-      "title": "Model internals: weights to optimization",
-      "summary": "Trace weights, attention, gradients and optimizer state with a small inspectable model.",
+      "title": "Slurm and Kubernetes orchestration",
+      "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
       "status": "planned",
-      "roadmapAnchor": "11-model-internals-weights-to-optimization"
+      "roadmapAnchor": "11-slurm-and-kubernetes-orchestration"
     },
     {
       "id": "episode-12",
       "number": 12,
-      "title": "LoRA and QLoRA with held-out evaluation",
-      "summary": "Compare adapter training with fixed data, budgets and held-out quality evaluation.",
+      "title": "Model internals: weights to optimization",
+      "summary": "Trace weights, attention, gradients and optimizer state with a small inspectable model.",
       "status": "planned",
-      "roadmapAnchor": "12-lora-and-qlora-with-held-out-evaluation"
+      "roadmapAnchor": "12-model-internals-weights-to-optimization"
     },
     {
       "id": "episode-13",
       "number": 13,
-      "title": "SYSTEM 1 and LLMs on labeled decision tasks",
-      "summary": "Compare typed and LLM decision approaches on one versioned labeled task contract.",
+      "title": "LoRA and QLoRA with held-out evaluation",
+      "summary": "Compare adapter training with fixed data, budgets and held-out quality evaluation.",
       "status": "planned",
-      "roadmapAnchor": "13-jev-and-llms-on-labeled-decision-tasks"
+      "roadmapAnchor": "13-lora-and-qlora-with-held-out-evaluation"
     },
     {
       "id": "episode-14",
       "number": 14,
-      "title": "Packaging, accelerator preflight and memory containment",
-      "summary": "Verify reproducible containers, accelerator visibility, model loading and bounded memory behavior.",
+      "title": "SYSTEM 1 and LLMs on labeled decision tasks",
+      "summary": "Compare typed and LLM decision approaches on one versioned labeled task contract.",
       "status": "planned",
-      "roadmapAnchor": "14-packaging-accelerator-preflight-and-memory-containment"
+      "roadmapAnchor": "14-jev-and-llms-on-labeled-decision-tasks"
     },
     {
       "id": "episode-15",
       "number": 15,
-      "title": "Saturation, SLO and cost",
-      "summary": "Sweep concurrency and offered rate to find SLO-qualified goodput and attributable cost.",
+      "title": "Packaging, accelerator preflight and memory containment",
+      "summary": "Verify reproducible containers, accelerator visibility, model loading and bounded memory behavior.",
       "status": "planned",
-      "roadmapAnchor": "15-saturation-slo-and-cost"
+      "roadmapAnchor": "15-packaging-accelerator-preflight-and-memory-containment"
     },
     {
       "id": "episode-16",
@@ -140,5 +142,9 @@
       "status": "planned",
       "roadmapAnchor": "16-release-gates-recovery-and-capstone-synthesis"
     }
-  ]
+  ],
+  "planningRevision": {
+    "date": "2026-12-04",
+    "reason": "Episode09 KV-cache quantization replaces the unavailable two-host study; preserve that study at Episode10 and retire the planned disaggregation duplicate already covered by recorded Episode07. Historical study identities and evidence remain unchanged."
+  }
 }

@@ -1,0 +1,304 @@
+{
+  "schema_version": "episode09.public_aggregate.candidate.v1",
+  "review_status": "evidence_and_story_accepted_for_local_adaptation",
+  "evidence_class": "actual_paid_hardware",
+  "quality_qualified": false,
+  "supported_optimization_arms": [],
+  "qualified_capacity": null,
+  "capacity_reason": "Baseline fails 90% floor in every stratum at both primary loads; finite probes do not establish capacity.",
+  "paired_multiplicative_goodput_interval": null,
+  "interval_reason": "A paired block has zero goodput; do not drop it or impute a ratio.",
+  "collection": {
+    "rows": 54,
+    "requests": 2400,
+    "primary": 1536,
+    "capacity_probe": 768,
+    "pilot": 32,
+    "warmup": 64
+  },
+  "configuration": {
+    "model": "Qwen3-8B",
+    "weights": "BF16",
+    "hardware": "H100",
+    "gpu_count": 1,
+    "kv_dtypes": [
+      "BF16",
+      "FP8 E4M3"
+    ],
+    "kv_memory_gib": 36,
+    "allocated_kv_token_slots": {
+      "bf16": 262144,
+      "fp8": 524288
+    },
+    "fp8_scales": "unity, no calibration",
+    "decoding": "non-thinking greedy",
+    "primary_concurrent_requests": [
+      4,
+      32
+    ],
+    "independent_unit": "paired temporal block",
+    "paired_blocks": 6,
+    "primary_requests_per_arm_load": 384,
+    "native_model_starts": 17,
+    "adapter_start_operations": 44,
+    "runtime": "SGLang",
+    "attention_backend": "FlashInfer",
+    "input_tokens": [
+      4096,
+      24576
+    ],
+    "max_output_tokens": 1024,
+    "radix_prefix_caching": "disabled",
+    "tensor_parallel_ranks": 1,
+    "requests_per_arm_load_block": 64,
+    "requests_per_stratum_arm_load_block": 16,
+    "load_shape": "closed loop; alternating arm/load order"
+  },
+  "claims": [
+    {
+      "id": "collection",
+      "observed_fact": "Completed all 54 declared execution rows and 2,400 scheduled requests.",
+      "calculation": "Primary 1536 + capacity 768 + pilot 32 + warmup 64 = 2400.",
+      "denominator": 2400,
+      "scope": "This frozen single-H100 execution; the 54 rows include warmups and pilots, not 54 independent experiments.",
+      "limits": "Collection completeness is separate from quality qualification."
+    },
+    {
+      "id": "allocated-kv-slots",
+      "observed_fact": "BF16 allocated 262144 KV token slots; FP8 E4M3 allocated 524288 in the same 36 GiB KV allocation.",
+      "calculation": "524288/262144 = 2.0.",
+      "denominator": 262144,
+      "scope": "Verified native engine pool on the same GPU.",
+      "limits": "Does not establish usable capacity, quality preservation or a speedup. Native log reports K=18.00 GB and V=18.00 GB in both modes; allocation audit is retained harness evidence, not a new GPU attestation."
+    },
+    {
+      "id": "quality-gate",
+      "observed_fact": "Quality noninferiority did not qualify.",
+      "calculation": [
+        {
+          "stratum": "long_lookup",
+          "unique_items": 96,
+          "complete": true,
+          "harmed_items": 1,
+          "bf16_accuracy": {
+            "4": 0.010416666666666666,
+            "32": 0.010416666666666666
+          },
+          "harm_upper": 0.06463536292869496,
+          "noninferiority_pass": false
+        },
+        {
+          "stratum": "long_sort",
+          "unique_items": 96,
+          "complete": true,
+          "harmed_items": 0,
+          "bf16_accuracy": {
+            "4": 0.0,
+            "32": 0.0
+          },
+          "harm_upper": 0.04461999894153984,
+          "noninferiority_pass": false
+        },
+        {
+          "stratum": "short_lookup",
+          "unique_items": 96,
+          "complete": true,
+          "harmed_items": 7,
+          "bf16_accuracy": {
+            "4": 0.16666666666666666,
+            "32": 0.1875
+          },
+          "harm_upper": 0.15554297799693562,
+          "noninferiority_pass": false
+        },
+        {
+          "stratum": "short_sort",
+          "unique_items": 96,
+          "complete": true,
+          "harmed_items": 0,
+          "bf16_accuracy": {
+            "4": 0.0,
+            "32": 0.0
+          },
+          "harm_upper": 0.04461999894153984,
+          "noninferiority_pass": false
+        }
+      ],
+      "denominator": "96 unique paired items per stratum; each item observed at both concurrency levels in each cache mode.",
+      "scope": "Four task/length strata, familywise one-sided 95% harm bounds.",
+      "limits": "Baseline quality must also reach 90% in every stratum/load. Both modes being wrong does not prove preservation."
+    },
+    {
+      "id": "performance",
+      "observed_fact": "Descriptive timing and throughput collected; no quality-preserving optimization recommendation is supported by a failed quality gate.",
+      "calculation": {
+        "cells": [
+          {
+            "arm": "bf16",
+            "concurrency": 4,
+            "scheduled": 384,
+            "correct": 17,
+            "accuracy": 0.044270833333333336,
+            "valid": 384,
+            "window_seconds_sum": 538.158919996,
+            "correct_requests_per_second": 0.03158918187238512,
+            "output_tokens_per_second": 227.4514004170177,
+            "latency": {
+              "ttft_ms": {
+                "n": 384,
+                "p95": 1175.822574
+              },
+              "tpot_ms": {
+                "n": 384,
+                "p95": 20.871895618090456
+              },
+              "e2e_ms": {
+                "n": 384,
+                "p95": 17334.199757
+              }
+            },
+            "interpretation": "Pooled descriptive rates across six disjoint row windows. Paired block analysis is separate; this is not a quality-qualified optimization result."
+          },
+          {
+            "arm": "bf16",
+            "concurrency": 32,
+            "scheduled": 384,
+            "correct": 19,
+            "accuracy": 0.049479166666666664,
+            "valid": 384,
+            "window_seconds_sum": 400.454051099,
+            "correct_requests_per_second": 0.047446142567060284,
+            "output_tokens_per_second": 307.2712079258755,
+            "latency": {
+              "ttft_ms": {
+                "n": 384,
+                "p95": 24136.498939
+              },
+              "tpot_ms": {
+                "n": 384,
+                "p95": 94.53271575
+              },
+              "e2e_ms": {
+                "n": 384,
+                "p95": 55048.862775
+              }
+            },
+            "interpretation": "Pooled descriptive rates across six disjoint row windows. Paired block analysis is separate; this is not a quality-qualified optimization result."
+          },
+          {
+            "arm": "fp8",
+            "concurrency": 4,
+            "scheduled": 384,
+            "correct": 14,
+            "accuracy": 0.036458333333333336,
+            "valid": 384,
+            "window_seconds_sum": 535.357008023,
+            "correct_requests_per_second": 0.026150773764408313,
+            "output_tokens_per_second": 222.46089658899803,
+            "latency": {
+              "ttft_ms": {
+                "n": 384,
+                "p95": 1309.128521
+              },
+              "tpot_ms": {
+                "n": 384,
+                "p95": 22.394182305343513
+              },
+              "e2e_ms": {
+                "n": 384,
+                "p95": 17345.638512
+              }
+            },
+            "interpretation": "Pooled descriptive rates across six disjoint row windows. Paired block analysis is separate; this is not a quality-qualified optimization result."
+          },
+          {
+            "arm": "fp8",
+            "concurrency": 32,
+            "scheduled": 384,
+            "correct": 12,
+            "accuracy": 0.03125,
+            "valid": 384,
+            "window_seconds_sum": 388.378128596,
+            "correct_requests_per_second": 0.030897723420678716,
+            "output_tokens_per_second": 317.8886526033679,
+            "latency": {
+              "ttft_ms": {
+                "n": 384,
+                "p95": 16402.568808
+              },
+              "tpot_ms": {
+                "n": 384,
+                "p95": 190.2890589489051
+              },
+              "e2e_ms": {
+                "n": 384,
+                "p95": 61542.335846
+              }
+            },
+            "interpretation": "Pooled descriptive rates across six disjoint row windows. Paired block analysis is separate; this is not a quality-qualified optimization result."
+          }
+        ],
+        "paired_goodput": {
+          "4": {
+            "status": "undefined_zero_goodput",
+            "collected_paired_blocks": 6,
+            "positive_ratio_eligible_blocks": 5,
+            "zero_goodput_blocks": [
+              {
+                "block": 4,
+                "bf16_goodput": 0.0,
+                "fp8_goodput": 0.01155394479599718
+              }
+            ],
+            "estimand": "FP8/BF16 geometric mean of six paired block correct-request-goodput ratios; planned 95% t interval on log ratios",
+            "interval": null
+          },
+          "32": {
+            "status": "undefined_zero_goodput",
+            "collected_paired_blocks": 6,
+            "positive_ratio_eligible_blocks": 5,
+            "zero_goodput_blocks": [
+              {
+                "block": 4,
+                "bf16_goodput": 0.0,
+                "fp8_goodput": 0.0
+              }
+            ],
+            "estimand": "FP8/BF16 geometric mean of six paired block correct-request-goodput ratios; planned 95% t interval on log ratios",
+            "interval": null
+          }
+        }
+      },
+      "denominator": "384 primary requests per arm/load; six paired temporal blocks.",
+      "scope": "This model/runtime/workload on one H100.",
+      "limits": "Descriptive all-primary client timing, including incorrect answers. Nearest-rank p95 uses 384 valid requests/cell across six complete row windows; 0 excluded. Mixture of 4,096/24,576-token lookup/sort prompts; up to 1,024 output tokens. No per-stratum p95, headline p99, paired speed interval, or causal timing superiority. Pooled goodput sums correct requests over summed row elapsed time and retains failed-work elapsed time."
+    },
+    {
+      "id": "continuity",
+      "observed_fact": "Episode 08 named Parallelism across nodes as the next planned experiment; this single-GPU KV-cache study leaves that question unanswered. The preserved two-host design is queued as Episode 10.",
+      "calculation": null,
+      "denominator": "One prior local article source and current registered roadmap/catalog.",
+      "scope": "Continuity and planned queue only; no two-host results.",
+      "limits": "Historical local article copy inspected; no claim of current live article readback. Preserve prior accepted media and wording."
+    }
+  ],
+  "limitations": [
+    "Controlled retrieval and sorting, not general language-model quality.",
+    "Qwen3-8B BF16 weights, non-thinking greedy decoding; only KV-cache dtype and token slots differ.",
+    "FP8 E4M3 used unity scales with no calibration.",
+    "Exact-match scoring is unchanged; output-length terminations count as incorrect.",
+    "The baseline quality floor of 90% per stratum/load and a 5 percentage-point harm bound were predeclared.",
+    "Six-block speed intervals are exploratory; zero-goodput blocks cannot produce a valid multiplicative speed ratio.",
+    "Doubled allocated token slots do not establish doubled usable concurrency or throughput.",
+    "Cost includes failed setup attempts, retries and cleanup. Observed balance debits are not a settled invoice."
+  ],
+  "cost": {
+    "conservative_cumulative_estimate_usd": 8.682570376388888,
+    "basis": "Upper estimate across all campaign attempts and cleanup; not a settled invoice."
+  },
+  "source_bindings": {
+    "accepted_claims_sha256": "3956766799293a6c34e686d0874542d8823b0ce0004726f4384ccb8bbdebb41d",
+    "accepted_common_story_sha256": "107d48b35923252976f06489228bdd98c0fab55370444782eeab049a5a16103b"
+  },
+  "latency_population": "384 valid primary requests per arm/load pooled across correct and incorrect answers, retrieval and sorting, and both input lengths; zero timing exclusions; nearest-rank p95."
+}

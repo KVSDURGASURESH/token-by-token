@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import pytest
 import sys
 from pathlib import Path
 
@@ -20,9 +21,9 @@ def test_catalog_is_exact_canonical_zero_through_sixteen():
     assert [episode["number"] for episode in catalog["episodes"]] == list(range(17))
     assert catalog["episodeNumbering"]["version"] == "episode-catalog.v2"
     assert catalog["episodeNumbering"]["oldToCurrent"] == {
-        str(old): new for old, new in enumerate((0, 1, 2, 11, 12, 13, 14, 15, 3, 4, 5, 6, 8, 9, 7, 10, 16))
+        str(old): new for old, new in enumerate((0, 1, 2, 12, 13, 14, 15, 7, 3, 4, 5, 6, 8, 9, 10, 11, 16))
     }
-    assert [episode["previousNumber"] for episode in catalog["episodes"]] == [0, 1, 2, 8, 9, 10, 11, 14, 12, 13, 15, 3, 4, 5, 6, 7, 16]
+    assert [episode["previousNumber"] for episode in catalog["episodes"]] == [0, 1, 2, 8, 9, 10, 11, 7, 12, 13, 14, 15, 3, 4, 5, 6, 16]
     assert catalog["episodes"][0]["evidence"] == "Exploratory recorded study"
     assert catalog["episodes"][1]["evidence"] == "Recorded exploratory H200 runtime comparison at tested loads; maximum sustainable rate not measured"
     assert catalog["episodes"][3]["evidence"].startswith("Recorded exploratory study")
@@ -32,7 +33,11 @@ def test_catalog_is_exact_canonical_zero_through_sixteen():
         for episode in catalog["episodes"]
         if episode["status"] == "planned"
     )
-    assert set(TEMPLATES) == {episode["templateId"] for episode in catalog["episodes"][1:]}
+    mapping = catalog["episodeNumbering"]["oldToCurrent"]
+    assert sorted(map(int, mapping)) == list(range(17))
+    assert sorted(mapping.values()) == list(range(17))
+    assert all(mapping[str(e["previousNumber"])] == e["number"] for e in catalog["episodes"])
+    assert_catalog_native_capabilities(catalog)
     assert {TEMPLATES[f"episode-{n}-" + {11:"model-internals",12:"lora-qlora",13:"jev-decisions"}[n]]["track"] for n in (11,12,13)} == {"model","training","decision"}
     assert {
         template_id for template_id, template in TEMPLATES.items() if template["version"] == 3
@@ -43,6 +48,44 @@ def test_catalog_is_exact_canonical_zero_through_sixteen():
         "episode-8-single-node-parallelism",
     }
     assert all(template["version"] in {2, 3} for template in TEMPLATES.values())
+
+
+
+def assert_catalog_native_capabilities(catalog):
+    """Only recorded Episode09 lacks a native template beside historical Ep00."""
+    episodes = catalog["episodes"][1:]
+    references = [e["templateId"] for e in episodes if "templateId" in e]
+    assert len(references) == len(set(references))
+    assert set(references) <= set(TEMPLATES)
+    assert set(TEMPLATES) - set(references) == {"episode-15-saturation"}
+    aggregate_only = [e for e in episodes if "templateId" not in e]
+    assert [e["number"] for e in aggregate_only] == [9]
+    episode = aggregate_only[0]
+    assert episode["status"] == "available"
+    assert episode["guide"] == "episodes/09-kv-cache-quantization/README.md"
+    assert "aggregate arithmetic replay" in episode["evidence"]
+    assert "native rerun not public" in episode["evidence"]
+    guide = ROOT / episode["guide"]
+    text = guide.read_text()
+    for verifier in ("verify.py", "verify-validity.py"):
+        assert (guide.parent / verifier).is_file()
+        assert f"python3 episodes/09-kv-cache-quantization/{verifier}" in text
+
+
+def test_catalog_rejects_unknown_native_template_reference():
+    catalog = json.loads((ROOT / "public-data/contracts/episode-catalog.v2.json").read_text())
+    catalog["episodes"][8]["templateId"] = "unknown-native-template"
+    with pytest.raises(AssertionError):
+        assert_catalog_native_capabilities(catalog)
+
+
+def test_catalog_rejects_false_kv_native_capability():
+    catalog = json.loads((ROOT / "public-data/contracts/episode-catalog.v2.json").read_text())
+    # Even a real legacy template cannot turn the aggregate-only KV guide into
+    # a native benchmark. Preserve the saturation implementation unreferenced.
+    catalog["episodes"][9]["templateId"] = "episode-15-saturation"
+    with pytest.raises(AssertionError):
+        assert_catalog_native_capabilities(catalog)
 
 
 def test_valid_plan_and_deterministic_digest():

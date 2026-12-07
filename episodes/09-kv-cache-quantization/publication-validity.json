@@ -1,0 +1,117 @@
+{
+  "schema_version": "episode09.publication_validity_supplement.v1",
+  "publication_class": "diagnostic_negative_result_or_methods_case_study",
+  "evidence_status": "collection_complete_optimization_inference_unsupported",
+  "unchanged_data": {
+    "primary_32b_aggregate_sha256": "528393488349f0fcf8c793821e3f9da3c17eff1f12793ef8ba78d83f74d7bd92",
+    "r4_evidence_manifest_sha256": "9a876df690934ac78f5709d962a7d4e057b56afe0b1aa169fe389b1e742ccb81",
+    "original_8b_aggregate_sha256": "2a7d18b2f64515e1bb0ae90e511b3d8ea442aef3ffda23baa7aea1a46f4a8053",
+    "population_rule": "Original 8B/H100 and current 32B/H200 remain separate. Historical cross-allocation probes and earlier exploratory primary are excluded from fresh paired estimate."
+  },
+  "oracle_contract_audit": {
+    "unique_primary_items": 64,
+    "arm_requests_covered": 256,
+    "arms_per_item": 4,
+    "reconstructed_agree": 64,
+    "mismatches": 0,
+    "lookup_items": 32,
+    "sort_items": 32,
+    "lookup_records_per_item": 48,
+    "lookup_requested_strings": 16,
+    "sort_records_per_item": 32,
+    "sort_requested_strings": 32,
+    "keys_requested_keys_ranks_codes_unique": true,
+    "records_and_instructions_present": true,
+    "paired_prompt_rendered_hash_oracle_identical": true,
+    "sorting_rank_order": "Positive three-digit ranks; numeric and lexical order coincide. Requested output is codes, not ranks.",
+    "grader": "Parse whole JSON answer and compare list with frozen oracle. Whitespace accepted; no embedded-answer extraction, grader change, row exclusion or rescore."
+  },
+  "template_context_budget": {
+    "context_tokens": [
+      4096,
+      24576
+    ],
+    "context_window": 32768,
+    "measured_output_cap": 1024,
+    "canonical_answer_tokens_min": 122,
+    "canonical_answer_tokens_max": 271,
+    "saved_request_enable_thinking": false,
+    "pinned_template_rendering": "All recorded input hashes independently reproduced; saved prompt token lengths agree with usage.",
+    "actual_server_input_ids": "not_exported",
+    "internal_reasoning_state": "not_exported",
+    "limitation": "Saved-body/template/hash/usage consistency does not prove actual internal input bytes or reasoning state; no template bug or corrective thinking configuration established."
+  },
+  "baseline_failures": {
+    "offered": 64,
+    "exact_correct": 22,
+    "total_failed": 42,
+    "uncapped_wrong_lookup": 10,
+    "uncapped_wrong_sort": 28,
+    "capped_sort": 4,
+    "uncapped_wrong_parse_as_json_strings": 38,
+    "sorting_patterns": {
+      "population_uncapped_wrong": 28,
+      "wrong_cardinality": 25,
+      "contains_ranks_instead_of_codes": 13,
+      "duplicates": 5,
+      "pattern_counts_overlap": true
+    },
+    "strata": [
+      {
+        "task": "lookup",
+        "context_tokens": 4096,
+        "offered": 16,
+        "correct": 12,
+        "caps": 0,
+        "uncapped_wrong": 4
+      },
+      {
+        "task": "lookup",
+        "context_tokens": 24576,
+        "offered": 16,
+        "correct": 10,
+        "caps": 0,
+        "uncapped_wrong": 6
+      },
+      {
+        "task": "sort",
+        "context_tokens": 4096,
+        "offered": 16,
+        "correct": 0,
+        "caps": 1,
+        "uncapped_wrong": 15
+      },
+      {
+        "task": "sort",
+        "context_tokens": 24576,
+        "offered": 16,
+        "correct": 0,
+        "caps": 3,
+        "uncapped_wrong": 13
+      }
+    ]
+  },
+  "four_arm_exact_correct_per_64": {
+    "A": 22,
+    "B": 23,
+    "C": 23,
+    "D": 22
+  },
+  "limits": [
+    "All four arms score zero of 32 sorting; no demonstrated quality-preserving benefit.",
+    "Sorting fails at both input lengths; a solely long-context explanation is unsupported.",
+    "Uncapped wrong arrays disagree substantively with independently reconstructed answers; JSON syntax alone does not explain failures.",
+    "Canonical answers fit the cap; actual output caps still count as failure.",
+    "Model failure cause remains unproved; no FP8-degradation headline, causal attention/template claim or general model-capability ranking.",
+    "Four paired blocks describe variation; no confidence interval, p-value, p95/p99 or production/capacity claim."
+  ],
+  "cost": {
+    "resource_upper_usd_rounded_up": 16.1016,
+    "owned_allocations": 13,
+    "invoice": "R14 unposted; nonzero bound retained",
+    "prospective_contingency_usd": 0.25,
+    "contingency_is_resource_charge": false
+  },
+  "reproducibility": "Supplement arithmetic and manifest integrity only; no raw prompt/oracle/stream distribution, native execution or request replay. Full contract reconstruction was performed by the evidence specialist on retained private inputs, not rerun by this public-package verifier.",
+  "source_report_sha256": "6eec106043864a9273292918baa2231cbd8fce0e03ef4c9c117f9d0d10b3cc85"
+}

@@ -44,13 +44,13 @@ limits are tracked in the [local wrapper implementation status](docs/agentbench-
 | 6 | [Serving tune-up: prefill interference and batch invariance](episodes/06-serving-tune-up-scheduling-and-precision/README.md) | Available | Smaller chunks reduced added streaming pauses by 57.6 ms in eight paired burst blocks |
 | 7 | [Prefill and decode disaggregation](episodes/07-prefill-and-decode-disaggregation/README.md) | Available | Recorded NVLink aggregate; arithmetic replay available, native rerun not public |
 | 8 | Parallelism within one node | Planned | Planned — no measurements |
-| 9 | Parallelism across nodes | Planned | Planned — no measurements |
-| 10 | Slurm and Kubernetes orchestration | Planned | Planned platform study — no measurements |
-| 11 | Model internals: weights to optimization | Planned | Planned companion study — no measurements |
-| 12 | LoRA and QLoRA with held-out evaluation | Planned | Planned companion study — no measurements |
-| 13 | SYSTEM 1 and LLMs on labeled decision tasks | Planned | Planned companion study — no measurements |
-| 14 | Packaging, accelerator preflight and memory containment | Planned | Planned — no measurements |
-| 15 | Saturation, SLO and cost | Planned | Planned — no measurements |
+| 9 | [KV-cache quantization](episodes/09-kv-cache-quantization/README.md) | Available | Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; no quality-preserving benefit established |
+| 10 | Parallelism across nodes | Planned | Planned — no measurements |
+| 11 | Slurm and Kubernetes orchestration | Planned | Planned platform study — no measurements |
+| 12 | Model internals: weights to optimization | Planned | Planned companion study — no measurements |
+| 13 | LoRA and QLoRA with held-out evaluation | Planned | Planned companion study — no measurements |
+| 14 | SYSTEM 1 and LLMs on labeled decision tasks | Planned | Planned companion study — no measurements |
+| 15 | Packaging, accelerator preflight and memory containment | Planned | Planned — no measurements |
 | 16 | Release gates, recovery and capstone synthesis | Planned | Planned capstone synthesis — no measurements |
 <!-- END EPISODE INDEX -->
 

@@ -11,19 +11,19 @@
       "0": 0,
       "1": 1,
       "2": 2,
-      "3": 11,
-      "4": 12,
-      "5": 13,
-      "6": 14,
-      "7": 15,
+      "3": 12,
+      "4": 13,
+      "5": 14,
+      "6": 15,
+      "7": 7,
       "8": 3,
       "9": 4,
       "10": 5,
       "11": 6,
       "12": 8,
       "13": 9,
-      "14": 7,
-      "15": 10,
+      "14": 10,
+      "15": 11,
       "16": 16
     },
     "compatibility": "Historical evidence, handoffs, and result packs keep their recorded episode-catalog.v1 episode numbers. Apply this map only when presenting them beside the current roadmap; never rewrite their stored identity."
@@ -135,7 +135,7 @@
     {
       "id": "episode-7",
       "number": 7,
-      "previousNumber": 14,
+      "previousNumber": 7,
       "title": "Prefill and decode disaggregation",
       "summary": "Compare colocated and split prefill/decode serving under matched NVLink steady, burst and sustained-load conditions.",
       "status": "available",
@@ -165,19 +165,33 @@
       "id": "episode-9",
       "number": 9,
       "previousNumber": 13,
-      "title": "Parallelism across nodes",
-      "summary": "Test placement and communication costs on a documented multi-node network topology.",
-      "status": "planned",
-      "evidence": "Planned — no measurements",
-      "roadmapAnchor": "parallelism-across-nodes",
-      "templateId": "episode-9-multi-node-parallelism",
-      "model": "Selected in planner",
-      "hardware": "Candidate multi-node topology — unverified",
-      "runtimes": "vLLM · SGLang"
+      "title": "KV-cache quantization",
+      "summary": "Separate studies: the original Qwen3-8B/H100 run logged twice the KV slots but failed baseline quality; the Qwen3-32B/H200 follow-up scored 22/23/23/22 correct out of 64, with 0/32 sorting in every condition. No qualified optimization win is established.",
+      "status": "available",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; no quality-preserving benefit established",
+      "roadmapAnchor": "9-kv-cache-quantization",
+      "model": "Separate Qwen3-8B and Qwen3-32B studies; BF16 weights, BF16 versus FP8 KV cache",
+      "hardware": "Separate H100 80 GB (8B) and H200 (32B) studies",
+      "runtimes": "SGLang; separate recorded 8B/H100 and 32B/H200 studies; aggregate verification only",
+      "guide": "episodes/09-kv-cache-quantization/README.md"
     },
     {
       "id": "episode-10",
       "number": 10,
+      "previousNumber": 14,
+      "title": "Parallelism across nodes",
+      "summary": "Preserved two-host study: compare TP2 within bridged NVLink against TP2 across InfiniBand using two hosts with two RTX A6000 GPUs each. Exact topology and provider availability remain unverified.",
+      "status": "planned",
+      "evidence": "Planned — no measurements",
+      "roadmapAnchor": "10-parallelism-across-nodes",
+      "templateId": "episode-9-multi-node-parallelism",
+      "model": "Selected in planner",
+      "hardware": "Two hosts with two RTX A6000 48 GB each; topology unverified",
+      "runtimes": "vLLM · SGLang"
+    },
+    {
+      "id": "episode-11",
+      "number": 11,
       "previousNumber": 15,
       "title": "Slurm and Kubernetes orchestration",
       "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
@@ -190,8 +204,8 @@
       "runtimes": "Platform track"
     },
     {
-      "id": "episode-11",
-      "number": 11,
+      "id": "episode-12",
+      "number": 12,
       "previousNumber": 3,
       "title": "Model internals: weights to optimization",
       "summary": "Trace weights, attention, gradients and optimizer state with a small inspectable model.",
@@ -204,8 +218,8 @@
       "runtimes": "Training/model track"
     },
     {
-      "id": "episode-12",
-      "number": 12,
+      "id": "episode-13",
+      "number": 13,
       "previousNumber": 4,
       "title": "LoRA and QLoRA with held-out evaluation",
       "summary": "Compare adapter training with fixed data, budgets and held-out quality evaluation.",
@@ -218,8 +232,8 @@
       "runtimes": "Training/model track"
     },
     {
-      "id": "episode-13",
-      "number": 13,
+      "id": "episode-14",
+      "number": 14,
       "previousNumber": 5,
       "title": "SYSTEM 1 and LLMs on labeled decision tasks",
       "summary": "Compare typed and LLM decision approaches on one versioned labeled task contract.",
@@ -232,8 +246,8 @@
       "runtimes": "Decision track"
     },
     {
-      "id": "episode-14",
-      "number": 14,
+      "id": "episode-15",
+      "number": 15,
       "previousNumber": 6,
       "title": "Packaging, accelerator preflight and memory containment",
       "summary": "Verify reproducible containers, accelerator visibility, model loading and bounded memory behavior.",
@@ -243,20 +257,6 @@
       "templateId": "episode-14-packaging",
       "model": "Selected in planner",
       "hardware": "Candidate accelerator — unverified",
-      "runtimes": "vLLM · SGLang"
-    },
-    {
-      "id": "episode-15",
-      "number": 15,
-      "previousNumber": 7,
-      "title": "Saturation, SLO and cost",
-      "summary": "Sweep concurrency and offered rate to find SLO-qualified goodput and attributable cost.",
-      "status": "planned",
-      "evidence": "Planned — no measurements",
-      "roadmapAnchor": "saturation-slo-and-cost",
-      "templateId": "episode-15-saturation",
-      "model": "Selected in planner",
-      "hardware": "Candidate GPU topology — unverified",
       "runtimes": "vLLM · SGLang"
     },
     {
@@ -273,5 +273,9 @@
       "hardware": "Candidate release topology — unverified",
       "runtimes": "Selected serving/runtime path"
     }
-  ]
+  ],
+  "planningRevision": {
+    "date": "2026-12-04",
+    "reason": "Episode09 KV-cache quantization replaces the unavailable two-host study; preserve that study at Episode10 and retire the planned disaggregation duplicate already covered by recorded Episode07. Historical study identities and evidence remain unchanged."
+  }
 }

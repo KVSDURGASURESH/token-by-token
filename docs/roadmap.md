@@ -2,7 +2,7 @@
 
 **Token by Token** is the working name for this learning series; **Inference Lab** is its tagline. Episodes 00, 01, and 03 have recorded public studies. Episode 04 has recorded descriptive latency measurements, but every speed difference remains pending task-specific output adjudication and is not a correctness or losslessness claim. Episode 02 and Episodes 05 onward are **planned**. This roadmap does not authorize GPU spending or claim that planned integrations or experiments already exist.
 
-This is the canonical sixteen-part map of future work. The main serving path is **measurement → equal-work baseline → single-GPU optimization → parallelism → routing and operations**. Sections 11–13 are companion studies to take alongside that path, not prerequisites for the next optimization experiment. The roadmap supports the [three capstone project families](capstone-projects.md); it does not create a fourth project.
+This is the canonical sixteen-part map of future work. The main serving path is **measurement → equal-work baseline → single-GPU optimization and capacity → parallelism → routing and operations**. Sections 12–14 are companion studies to take alongside that path, not prerequisites for the next optimization experiment. The roadmap supports the [three capstone project families](capstone-projects.md); it does not create a fourth project.
 
 ## Evidence contract for every stage
 
@@ -21,7 +21,7 @@ Packaging, accelerator visibility, reproducible inputs and bounded cleanup are p
 
 ## The experiment map
 
-**Numbering provenance:** this is `episode-catalog.v2`, effective 2026-10-02. Historical evidence, handoffs and result packs keep the Episode 0–16 numbers recorded under `episode-catalog.v1`; use the explicit old-to-current map in `public-data/contracts/episode-catalog.v2.json` when comparing them with this roadmap. The reorder changes planning identity only and does not relabel stored results.
+**Numbering provenance:** this is `episode-catalog.v2`, effective 2026-10-02. Historical evidence, handoffs and result packs keep the Episode 0–16 numbers recorded under `episode-catalog.v1`; use the explicit old-to-current map in `public-data/contracts/episode-catalog.v2.json` when comparing them with this roadmap. On November 12, 2026, the planned saturation study moved from slot 15 to Episode 07. The intervening planned topics each moved one slot later. Versioned rehearsal presets and stored results retain their original numbers.
 
 ### 1. Measurement and quality contracts
 
@@ -55,65 +55,19 @@ Fix one supported MoE model and runtime. Establish a single-device or minimum-fi
 
 **Evidence:** total/active parameter basis, router/expert utilization, expert imbalance, memory residency, token throughput, TTFT/TPOT tails, output quality and cost.
 
-### 6. Serving tune-up: scheduling and precision
+### 6. Serving tune-up: prefill interference and batch invariance
 
-Study A changes chunked-prefill/token budgets and then long/short traffic mix, one factor at a time. Study B holds scheduling fixed while comparing verified attention backends, then separately weight/KV precision. Keep model, delivered work and quality checks fixed within each study. Unsupported paths stay unavailable. Earlier episodes recorded these settings but did not complete these isolated comparisons.
+The main study measures how a burst of long prompts affects active streams at two SGLang prefill chunk sizes. The second study compares SGLang batch invariance OFF and ON and uses separate GPU traces to investigate its cost. Hold delivered work fixed within each study. Attention backend and precision comparisons remain future work.
 
 **Evidence:** effective settings, queue/prefill/decode timings by class, starvation/KV counters, verified kernel dispatch, memory, quality, latency, throughput and cost.
 
-### 7. Parallelism within one node
+### 7. Prefill and decode disaggregation
 
-Study A compares DP replicas and TP partitioning on a fixed model and GPU budget; add PP only when model fit or topology justifies it. Study B uses one MoE model to compare supported EP and compatible DP/TP/EP combinations, measuring expert balance and all-to-all overhead. Do not pool different models or hardware budgets.
+Recorded Episode07 compares colocated and split prefill/decode serving under matched NVLink steady, burst and sustained-load conditions. Its [recorded aggregate guide](../episodes/07-prefill-and-decode-disaggregation/README.md) supports arithmetic replay; native rerun is not public. Preserve those recorded results rather than queuing a duplicate planned disaggregation study.
 
-**Evidence:** GPU/NVLink/PCIe topology, placement, memory per rank, collective time/bytes, PP stage balance when used, expert skew/all-to-all overhead, request tails, goodput and cost.
+**Retained saturation planning note (no new publication slot assigned here):**
 
-### 8. Parallelism across nodes
-
-Compare replica placement and TP/PP/EP layouts on a documented network topology. Do not carry within-node assumptions across Ethernet or InfiniBand boundaries. Scale only when model fit or measured capacity justifies the communication and operational cost.
-
-**Evidence:** node and accelerator placement, NIC/link speeds, selected transport, collective latency, throughput, transfer volume, failures and recovery behavior.
-
-### 9. Prefill/decode disaggregation and cache-aware routing
-
-Compare a colocated baseline with supported disaggregated serving under the same arrival process, then vary the prefill/decode capacity ratio. Compare simple routing with queue-aware, cache-aware and prompt-length-aware policies. Cache reuse must be balanced against queue delay, load skew and fairness.
-
-Prompt length is observable at routing time; completion length usually is not. A short-request pool needs an admission rule, overflow policy and fairness metric, not just a prompt-token threshold.
-
-**Evidence:** KV-transfer bytes and duration, queue and utilization in both pools, cache ownership, cancellation/failure behavior, routing decisions, hit benefit versus queue delay, class-specific SLO attainment, starvation and maximum wait.
-
-### 10. Slurm and Kubernetes orchestration
-
-Use Slurm for representative queued batch training, scheduled experiments and tightly coordinated multi-node jobs. Use Kubernetes for representative long-running services, platform APIs, deployment controllers, autoscaling and serving orchestration. Validate GPU discovery and allocation with the NVIDIA GPU Operator/device plugin, then study GitOps-managed KServe and Ray Serve deployment, with operators such as KubeRay managing the relevant cluster lifecycle. Run a metrics-driven autoscaling load test and a controlled scaling incident; use measured SLO capacity and recorded prices to build a capacity plan. Compare these platform choices separately from runtime engines such as vLLM, SGLang and TensorRT-LLM. Treat these as common strengths rather than exclusive boundaries: Kubernetes can schedule training, and Slurm environments can host inference services.
-
-**Evidence:** comparable job and service definitions plus an explicit decision based on queue semantics, gang scheduling, topology awareness, failure recovery, service discovery, rollout control and operator burden. Keep platform health evidence separate from engine benchmarks.
-
-### 11. Model internals: weights to optimization
-
-Use a small inspectable model to trace stored weights through embeddings, attention, the forward pass and logits. Then trace the backward pass through gradients, optimizer state and parameter updates. Connect these mechanisms to memory and compute costs without presenting the small-model exercise as a large-model benchmark.
-
-**Evidence:** reproducible tensor-shape and parameter-count walkthroughs, attention inspection, gradient checks and optimizer-state accounting.
-
-### 12. LoRA and QLoRA with held-out evaluation
-
-Hold the dataset, prompt format, training budget and evaluation set fixed while comparing LoRA with QLoRA. In both cases the base weights remain frozen and low-rank adapters are trained; QLoRA quantizes the frozen base while gradients flow through it to the adapters. Record trainable parameters, base-weight precision, adapter configuration, peak memory, training time and checkpoint lineage. Evaluate both adapters on held-out task quality and serving behavior; successful training or lower loss alone does not establish improvement.
-
-**Evidence:** deterministic lineage, learning curves, memory/time measurements, held-out quality results, uncertainty across repetitions where practical and inference cost for accepted adapters.
-
-### 13. Jev and LLMs on labeled decision tasks
-
-Compare Jev by TypeSafe AI with selected LLM approaches on the same labeled classification, routing or scoring tasks. Use Jev's typed decision forms, such as Choice, Score and Noul, only where they match the task contract. Define the decision inputs, allowed outputs, ground truth and scoring rules before running either system. Report decision accuracy, calibration where applicable, abstention or invalid outcomes, latency and cost. Keep this study separate from general text-generation rankings because it tests decision behavior under a shared task contract.
-
-**Evidence:** versioned labeled task set, adapter or API configuration, exact decision schema, per-example outcomes, aggregate metrics with uncertainty and an error analysis. Product-specific integration details remain contingent on the selected Jev interface and version.
-
-### 14. Packaging, accelerator preflight and memory containment
-
-Build reproducible serving containers and verify the NVIDIA container runtime/CDI path, driver/library compatibility, model loading and streaming contract. Create controlled accelerator-not-visible and memory-pressure drills. Locate a repeatable KV-cache or OOM boundary and verify at least one admission, rejection or recovery control.
-
-**Evidence:** immutable manifests and digests, compatibility matrix, effective launch flags, failure signatures, memory telemetry, client-visible behavior and verified recovery state.
-
-### 15. Saturation, SLO and cost
-
-Hold input/output length fixed while sweeping concurrency. Separately hold the request mix fixed while sweeping offered arrival rate. Measure schedule lag and offered versus achieved rate so client overload is not mistaken for server capacity. Find the highest SLO-qualified goodput, not merely the highest raw throughput.
+Replay the same mixed workload on one H200 with SGLang, increasing the offered arrival rate independently of completions. Find the highest tested rate that meets the first-token and streaming-pause targets, then compare batch invariance OFF and ON at a matched rate near that boundary. Use Episode 06 to choose and document the fixed scheduling configuration.
 
 **Evidence:** predeclared TTFT/TPOT/end-to-end SLOs, warmup policy, request schedule, achieved rate, errors, client CPU/network load, latency distributions and cost per qualifying unit of work.
 
@@ -124,6 +78,56 @@ qualified concurrent-user-hour; and performance-versus-cost views. A comparison 
 select at most three episode views. It must deduplicate shared campaign charges and
 measurements, disclose allocation assumptions, gate ratios on compatible denominators,
 and show **Unavailable** rather than zero when evidence is incomplete.
+
+### 8. Parallelism within one node
+
+Study A compares DP replicas and TP partitioning on a fixed model and GPU budget; add PP only when model fit or topology justifies it. Study B uses one MoE model to compare supported EP and compatible DP/TP/EP combinations, measuring expert balance and all-to-all overhead. Do not pool different models or hardware budgets.
+
+**Evidence:** GPU/NVLink/PCIe topology, placement, memory per rank, collective time/bytes, PP stage balance when used, expert skew/all-to-all overhead, request tails, goodput and cost.
+
+### 9. KV-cache quantization
+
+Two separate recorded studies compare BF16 and FP8 KV caches with BF16 model weights. The original Qwen3-8B/H100 run logged 262,144 versus 524,288 KV slots at fixed cache memory, but failed baseline quality; this does not establish twice the useful serving capacity or a 32B allocation gain. The Qwen3-32B/H200 follow-up recorded 22/23/23/22 correct requests out of 64 for BF16/off, FP8/off, BF16/mixed and FP8/mixed, with 0/32 sorting in every condition. No reliable quality-preserving optimization benefit or general FP8 degradation is established; model-failure causes remain unproved. The [Episode09 guide](../episodes/09-kv-cache-quantization/README.md) offers aggregate arithmetic and integrity verification, not native benchmark reproduction.
+
+**Evidence:** Exact per-arm cache identity and capacity, strict streamed-response validation, per-item correctness, paired-block goodput and uncertainty, quality non-inferiority, latency eligibility, finite-batch capacity bounds and full campaign cost including cleanup.
+
+### 10. Parallelism across nodes
+
+Carry forward the reviewed original Episode09 two-host design without changing its scientific contract: two RTX A6000 Ampere 48 GB GPUs per host, TP2 within a bridged NVLink host versus TP2 across hosts with InfiniBand. Queue as Episode10; require exact topology verification and a valid priced launch window before running.
+
+**Evidence:** Verified GPU placement, within-host NVLink bridge, cross-host InfiniBand transport and link speed, communication costs, matched full-inference quality and latency/goodput, failures and complete cleanup cost.
+
+The original reviewed two-host design and its historical study identity are preserved. The previously planned prefill/decode disaggregation topic is retired because Episode07 already recorded that comparison; its historical evidence is unchanged.
+
+### 11. Slurm and Kubernetes orchestration
+
+Use Slurm for representative queued batch training, scheduled experiments and tightly coordinated multi-node jobs. Use Kubernetes for representative long-running services, platform APIs, deployment controllers, autoscaling and serving orchestration. Validate GPU discovery and allocation with the NVIDIA GPU Operator/device plugin, then study GitOps-managed KServe and Ray Serve deployment, with operators such as KubeRay managing the relevant cluster lifecycle. Run a metrics-driven autoscaling load test and a controlled scaling incident; use measured SLO capacity and recorded prices to build a capacity plan. Compare these platform choices separately from runtime engines such as vLLM, SGLang and TensorRT-LLM. Treat these as common strengths rather than exclusive boundaries: Kubernetes can schedule training, and Slurm environments can host inference services.
+
+**Evidence:** comparable job and service definitions plus an explicit decision based on queue semantics, gang scheduling, topology awareness, failure recovery, service discovery, rollout control and operator burden. Keep platform health evidence separate from engine benchmarks.
+
+### 12. Model internals: weights to optimization
+
+Use a small inspectable model to trace stored weights through embeddings, attention, the forward pass and logits. Then trace the backward pass through gradients, optimizer state and parameter updates. Connect these mechanisms to memory and compute costs without presenting the small-model exercise as a large-model benchmark.
+
+**Evidence:** reproducible tensor-shape and parameter-count walkthroughs, attention inspection, gradient checks and optimizer-state accounting.
+
+### 13. LoRA and QLoRA with held-out evaluation
+
+Hold the dataset, prompt format, training budget and evaluation set fixed while comparing LoRA with QLoRA. In both cases the base weights remain frozen and low-rank adapters are trained; QLoRA quantizes the frozen base while gradients flow through it to the adapters. Record trainable parameters, base-weight precision, adapter configuration, peak memory, training time and checkpoint lineage. Evaluate both adapters on held-out task quality and serving behavior; successful training or lower loss alone does not establish improvement.
+
+**Evidence:** deterministic lineage, learning curves, memory/time measurements, held-out quality results, uncertainty across repetitions where practical and inference cost for accepted adapters.
+
+### 14. Jev and LLMs on labeled decision tasks
+
+Compare Jev by TypeSafe AI with selected LLM approaches on the same labeled classification, routing or scoring tasks. Use Jev's typed decision forms, such as Choice, Score and Noul, only where they match the task contract. Define the decision inputs, allowed outputs, ground truth and scoring rules before running either system. Report decision accuracy, calibration where applicable, abstention or invalid outcomes, latency and cost. Keep this study separate from general text-generation rankings because it tests decision behavior under a shared task contract.
+
+**Evidence:** versioned labeled task set, adapter or API configuration, exact decision schema, per-example outcomes, aggregate metrics with uncertainty and an error analysis. Product-specific integration details remain contingent on the selected Jev interface and version.
+
+### 15. Packaging, accelerator preflight and memory containment
+
+Build reproducible serving containers and verify the NVIDIA container runtime/CDI path, driver/library compatibility, model loading and streaming contract. Create controlled accelerator-not-visible and memory-pressure drills. Locate a repeatable KV-cache or OOM boundary and verify at least one admission, rejection or recovery control.
+
+**Evidence:** immutable manifests and digests, compatibility matrix, effective launch flags, failure signatures, memory telemetry, client-visible behavior and verified recovery state.
 
 ### 16. Release gates, recovery and capstone synthesis
 
