@@ -1,21 +1,274 @@
 {
   "episodes": [
-    {"episode":0,"title":"Warm-up","question":"What changes between prefill, decode and cache reuse under recorded load?","summary":"Follow a request through prefill, decode and the KV cache using the published exploratory study.","status":"recorded","evidence":"Exploratory recorded study; the offline self-test is synthetic only.","load_levels":[1,4,8,16,24,32],"speculative_decoding":"excluded"},
-    {"episode":1,"title":"Measure what matters","question":"When load rises, which latency and throughput signals explain the user-visible change?","summary":"Inspect matched recorded load levels through latency, throughput and telemetry.","status":"recorded","evidence":"Recorded exploratory comparison; capacity was not established.","load_levels":[12,16,24,28],"speculative_decoding":"excluded"},
-    {"episode":2,"title":"Equal-work runtime baseline","question":"What do matched inference engines deliver under the same declared default-configuration protocol?","summary":"Compare inference engines under the same model, corpus, template and delivered-output contract.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":3,"title":"Prefix reuse","question":"How much did the tested composite prefix-reuse policy change latency?","summary":"Inspect two recorded studies: separate within-engine comparisons, then a same-GPU vLLM tail follow-up.","status":"recorded","evidence":"Recorded exploratory study; p99 is descriptive and no engine ranking is claimed.","load_levels":[4],"speculative_decoding":"excluded"},
-    {"episode":4,"title":"Speculative decoding","question":"Which EAGLE-3 configuration changed decode timing within each tested runtime, and what remains for output adjudication?","summary":"Explore recorded target-only versus EAGLE-3 aggregates for vLLM and SGLang, then rehearse the public evidence pipeline with synthetic data.","status":"recorded","evidence":"Recorded descriptive latency study; exact-output hashes differed and task-specific output adjudication remains separate from the timing result.","load_levels":[1],"speculative_decoding":"study_variable"},
-    {"episode":5,"title":"Mixture-of-experts inference","question":"How do expert routing, imbalance, and memory traffic affect useful serving performance?","summary":"Measure conditional computation before assuming fewer active parameters mean lower latency.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":6,"title":"Serving tune-up: scheduling and precision","question":"Which isolated scheduling, kernel, and precision changes improve service behavior without changing the contract?","summary":"Run separate scheduling and attention/precision studies.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":7,"title":"Prefill and decode disaggregation","question":"What changes when prefill and decode are split under matched NVLink steady, burst and sustained-load conditions?","summary":"Inspect the recorded colocated-versus-split aggregate; arithmetic replay is public, while endpoint and native GPU execution are unavailable.","status":"recorded","evidence":"Recorded NVLink aggregate; arithmetic replay available, native rerun not public.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":8,"title":"Parallelism within one node","question":"How should one fixed GPU budget be divided inside a node?","summary":"Compare DP/TP layouts, then study MoE expert parallelism separately.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":9,"title":"Parallelism across nodes","question":"When do cross-node communication costs erase the benefit of added accelerators?","summary":"Test placement and communication costs on a documented multi-node topology.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":10,"title":"Slurm and Kubernetes orchestration","question":"How do representative scheduled jobs and long-running services differ operationally?","summary":"Compare platform choices separately from inference engines.","status":"planned","evidence":"Planned platform study; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"},
-    {"episode":11,"title":"Model internals: weights to optimization","question":"How do weights, attention, gradients and optimizer state connect in an inspectable model?","summary":"Trace model internals with a small inspectable system.","status":"planned","evidence":"Planned companion study; no measurements.","load_levels":[1,2,4,8],"speculative_decoding":"excluded"},
-    {"episode":12,"title":"LoRA and QLoRA with held-out evaluation","question":"What do adapter methods change under fixed data, budgets and held-out evaluation?","summary":"Compare adapter training with fixed controls and independent evaluation.","status":"planned","evidence":"Planned companion study; no measurements.","load_levels":[1,2,4,8],"speculative_decoding":"excluded"},
-    {"episode":13,"title":"SYSTEM 1 and LLMs on labeled decision tasks","question":"When does a typed decision system outperform or complement an LLM on a labeled contract?","summary":"Compare typed and LLM decision approaches on one versioned task contract.","status":"planned","evidence":"Planned companion study; no measurements.","load_levels":[1,2,4,8],"speculative_decoding":"excluded"},
-    {"episode":14,"title":"Packaging, accelerator preflight and memory containment","question":"Can a release prove accelerator visibility, model loading and bounded memory before traffic?","summary":"Verify reproducible packaging, accelerator preflight and memory containment.","status":"planned","evidence":"Planned; no measurements.","load_levels":[1,2,4,8,16],"speculative_decoding":"excluded"},
-    {"episode":15,"title":"Saturation, SLO and cost","question":"Where does offered load stop producing SLO-qualified goodput?","summary":"Sweep concurrency and offered rate to find qualified goodput and attributable cost.","status":"planned","evidence":"Planned; no measurements.","load_levels":[2,4,8,12,16,24,32],"speculative_decoding":"excluded"},
-    {"episode":16,"title":"Release gates, recovery and capstone synthesis","question":"Do promising settings still win when regression, rollback and recovery gates are applied?","summary":"Combine promising settings and exercise release and recovery gates.","status":"planned","evidence":"Planned capstone synthesis; no measurements.","load_levels":[2,4,8,12,16,24],"speculative_decoding":"excluded"}
+    {
+      "episode": 0,
+      "title": "Warm-up",
+      "question": "What changes between prefill, decode and cache reuse under recorded load?",
+      "summary": "Follow a request through prefill, decode and the KV cache using the published exploratory study.",
+      "status": "recorded",
+      "evidence": "Exploratory recorded study; the offline self-test is synthetic only.",
+      "load_levels": [
+        1,
+        4,
+        8,
+        16,
+        24,
+        32
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 1,
+      "title": "Measure what matters",
+      "question": "When load rises, which latency and throughput signals explain the user-visible change?",
+      "summary": "Inspect matched recorded load levels through latency, throughput and telemetry.",
+      "status": "recorded",
+      "evidence": "Recorded exploratory comparison; capacity was not established.",
+      "load_levels": [
+        12,
+        16,
+        24,
+        28
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 2,
+      "title": "Equal-work runtime baseline",
+      "question": "What do matched inference engines deliver under the same declared default-configuration protocol?",
+      "summary": "Compare inference engines under the same model, corpus, template and delivered-output contract.",
+      "status": "planned",
+      "evidence": "Planned; no measurements.",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 3,
+      "title": "Prefix reuse",
+      "question": "How much did the tested composite prefix-reuse policy change latency?",
+      "summary": "Inspect two recorded studies: separate within-engine comparisons, then a same-GPU vLLM tail follow-up.",
+      "status": "recorded",
+      "evidence": "Recorded exploratory study; p99 is descriptive and no engine ranking is claimed.",
+      "load_levels": [
+        4
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 4,
+      "title": "Speculative decoding",
+      "question": "Which EAGLE-3 configuration changed decode timing within each tested runtime, and what remains for output adjudication?",
+      "summary": "Explore recorded target-only versus EAGLE-3 aggregates for vLLM and SGLang, then rehearse the public evidence pipeline with synthetic data.",
+      "status": "recorded",
+      "evidence": "Recorded descriptive latency study; exact-output hashes differed and task-specific output adjudication remains separate from the timing result.",
+      "load_levels": [
+        1
+      ],
+      "speculative_decoding": "study_variable"
+    },
+    {
+      "episode": 5,
+      "title": "Mixture-of-experts inference",
+      "question": "How do expert routing, imbalance, and memory traffic affect useful serving performance?",
+      "summary": "Measure conditional computation before assuming fewer active parameters mean lower latency.",
+      "status": "planned",
+      "evidence": "Planned; no measurements.",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 6,
+      "title": "Serving tune-up: prefill interference and batch invariance",
+      "question": "Which isolated scheduling, kernel, and precision changes improve service behavior without changing the contract?",
+      "summary": "Compare two prefill chunk budgets under an identical burst and locate the extra decode time in one matched SGLang batch-invariance trace pair.",
+      "status": "recorded",
+      "evidence": "Smaller chunks reduced added streaming pauses by 57.6 ms in eight paired burst blocks",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 7,
+      "title": "Prefill and decode disaggregation",
+      "question": "What changes when prefill and decode are split under matched NVLink steady, burst and sustained-load conditions?",
+      "summary": "Inspect the recorded colocated-versus-split aggregate; arithmetic replay is public, while endpoint and native GPU execution are unavailable.",
+      "status": "recorded",
+      "evidence": "Recorded NVLink aggregate; arithmetic replay available, native rerun not public.",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 8,
+      "title": "Parallelism within one node",
+      "question": "What changed between request-level DP and TP on the same two-GPU host?",
+      "summary": "Inspect seven complete same-host DP/TP paired blocks through the public aggregate replay.",
+      "status": "recorded",
+      "evidence": "Recorded same-host aggregate; arithmetic replay available, native rerun not public.",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 9,
+      "title": "KV-cache quantization",
+      "question": "What did BF16 versus FP8 KV cache change in the recorded quantization studies?",
+      "summary": "Separate studies: the original Qwen3-8B/H100 run logged twice the KV slots but failed baseline quality; the Qwen3-32B/H200 follow-up scored 22/23/23/22 correct out of 64, with 0/32 sorting in every condition. No qualified optimization win is established.",
+      "status": "recorded",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; no quality-preserving benefit established",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 10,
+      "title": "KV-cache correctness diagnostics",
+      "question": "Did task correctness qualify the BF16 versus FP8 KV-cache comparison?",
+      "summary": "Qwen3-32B/H200 recorded 247 correct of 352 measured requests; BF16 validation46/64 and acceptance5/8 versus FP8 acceptance4/8 failed qualification. Confirmation was unoffered; no optimization win.",
+      "status": "recorded",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; qualification failed",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 11,
+      "title": "Slurm and Kubernetes orchestration",
+      "question": "How do representative scheduled jobs and long-running services differ operationally?",
+      "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
+      "status": "planned",
+      "evidence": "Planned platform study \u2014 no measurements",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 12,
+      "title": "Model internals: weights to optimization",
+      "question": "How do weights, attention, gradients and optimizer state connect in an inspectable model?",
+      "summary": "Trace weights, attention, gradients and optimizer state with a small inspectable model.",
+      "status": "planned",
+      "evidence": "Planned companion study \u2014 no measurements",
+      "load_levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 13,
+      "title": "LoRA and QLoRA with held-out evaluation",
+      "question": "What do adapter methods change under fixed data, budgets and held-out evaluation?",
+      "summary": "Compare adapter training with fixed data, budgets and held-out quality evaluation.",
+      "status": "planned",
+      "evidence": "Planned companion study \u2014 no measurements",
+      "load_levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 14,
+      "title": "SYSTEM 1 and LLMs on labeled decision tasks",
+      "question": "When does a typed decision system outperform or complement an LLM on a labeled contract?",
+      "summary": "Compare typed and LLM decision approaches on one versioned labeled task contract.",
+      "status": "planned",
+      "evidence": "Planned companion study \u2014 no measurements",
+      "load_levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 15,
+      "title": "Packaging, accelerator preflight and memory containment",
+      "question": "Can a release prove accelerator visibility, model loading and bounded memory before traffic?",
+      "summary": "Verify reproducible containers, accelerator visibility, model loading and bounded memory behavior.",
+      "status": "planned",
+      "evidence": "Planned \u2014 no measurements",
+      "load_levels": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "speculative_decoding": "excluded"
+    },
+    {
+      "episode": 16,
+      "title": "Release gates, recovery and capstone synthesis",
+      "question": "Do promising settings still win when regression, rollback and recovery gates are applied?",
+      "summary": "Combine promising settings and exercise release and recovery gates.",
+      "status": "planned",
+      "evidence": "Planned capstone synthesis; no measurements.",
+      "load_levels": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "speculative_decoding": "excluded"
+    }
   ]
 }

@@ -72,9 +72,12 @@
       "id": "episode-8",
       "number": 8,
       "title": "Parallelism within one node",
-      "summary": "Two studies on a fixed GPU budget: DP/TP layouts, then MoE expert parallelism and load balance.",
-      "status": "planned",
-      "roadmapAnchor": "8-parallelism-within-one-node"
+      "summary": "Recorded same-host DP versus TP comparison: seven complete paired blocks on the same two H100s; aggregate arithmetic replay is public, native GPU reproduction is unavailable.",
+      "status": "available",
+      "roadmapAnchor": "8-parallelism-within-one-node",
+      "guide": "episodes/08-parallelism-within-one-node/README.md",
+      "evidence": "Recorded seven-pair same-host study; aggregate arithmetic replay available, native rerun not public",
+      "publicExecution": "aggregate_replay_only"
     },
     {
       "id": "episode-9",
@@ -89,10 +92,12 @@
     {
       "id": "episode-10",
       "number": 10,
-      "title": "Parallelism across nodes",
-      "summary": "Preserved two-host study: compare TP2 within bridged NVLink against TP2 across InfiniBand using two hosts with two RTX A6000 GPUs each. Exact topology and provider availability remain unverified.",
-      "status": "planned",
-      "roadmapAnchor": "10-parallelism-across-nodes"
+      "title": "KV-cache correctness diagnostics",
+      "summary": "Qwen3-32B/H200 recorded 247 correct of 352 measured requests; BF16 validation46/64 and acceptance5/8 versus FP8 acceptance4/8 failed qualification. Confirmation was unoffered; no optimization win.",
+      "status": "available",
+      "roadmapAnchor": "10-kv-cache-correctness-diagnostics",
+      "guide": "episodes/10-kv-cache-correctness/README.md",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; qualification failed"
     },
     {
       "id": "episode-11",
@@ -144,7 +149,16 @@
     }
   ],
   "planningRevision": {
-    "date": "2026-12-04",
-    "reason": "Episode09 KV-cache quantization replaces the unavailable two-host study; preserve that study at Episode10 and retire the planned disaggregation duplicate already covered by recorded Episode07. Historical study identities and evidence remain unchanged."
-  }
+    "date": "2026-12-13",
+    "reason": "Episode07 records prefill/decode disaggregation; Episode08 records within-node parallelism; Episode09 records KV-cache quantization; Episode10 records the separate KV-cache correctness diagnostic. Preserve the reviewed two-host design unexecuted in an unnumbered deferred future slot because exact topology and a priced launch window remain unverified. Episodes11–16 retain their existing planned topics. Historical study identities and evidence remain unchanged; recorded availability does not imply public native execution."
+  },
+  "futureQueue": [
+    {
+      "title": "Two-host parallelism",
+      "status": "unexecuted",
+      "slot": "unnumbered deferred future queue",
+      "templateId": "episode-9-multi-node-parallelism",
+      "reason": "Episode10 records the KV-cache correctness diagnostic. Exact two-host topology and a priced launch window remain unverified; Episodes11–16 retain their existing topics. No new execution or paid authority."
+    }
+  ]
 }

@@ -1,0 +1,262 @@
+{
+  "schema_version": "episode10.diagnostic_aggregate.v1",
+  "episode": 10,
+  "protocol": "EP10-KV-CORRECTNESS-PROMPT-R1",
+  "status": "stopped_diagnostic",
+  "configuration": {
+    "model": "Qwen/Qwen3-32B",
+    "model_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "gpu": "NVIDIA H200",
+    "gpu_count": 1,
+    "tensor_parallel_degree": 1,
+    "mixed_chunk": false,
+    "bf16_allocated_kv_buffer_bytes": 38658899968,
+    "bf16_logical_cache_slots": 147456,
+    "engine": "SGLang",
+    "engine_version": "0.5.23",
+    "flashinfer_version": "0.7.2",
+    "weight_dtype": "BF16",
+    "kv_dtype": "BF16",
+    "request_concurrency": 16,
+    "engine_max_running": 16,
+    "output_cap_tokens": 1024
+  },
+  "schedule": {
+    "diagnosis": {
+      "scheduled": 128,
+      "offered": 128,
+      "unoffered": 0
+    },
+    "validation": {
+      "scheduled": 64,
+      "offered": 0,
+      "unoffered": 64
+    },
+    "acceptance": {
+      "scheduled": 16,
+      "offered": 0,
+      "unoffered": 16
+    },
+    "confirmation": {
+      "scheduled": 384,
+      "offered": 0,
+      "unoffered": 384
+    },
+    "warmup": {
+      "scheduled": 92,
+      "offered": 32,
+      "unoffered": 60
+    },
+    "all": {
+      "scheduled": 684,
+      "offered": 160,
+      "unoffered": 524
+    }
+  },
+  "diagnosis": {
+    "P0": {
+      "strata": {
+        "lookup_24576": {
+          "scheduled": 16,
+          "correct": 11,
+          "capped": 0,
+          "finished_incorrect_valid_json": 5
+        },
+        "lookup_4096": {
+          "scheduled": 16,
+          "correct": 13,
+          "capped": 0,
+          "finished_incorrect_valid_json": 3
+        },
+        "sort_24576": {
+          "scheduled": 16,
+          "correct": 0,
+          "capped": 2,
+          "finished_incorrect_valid_json": 14
+        },
+        "sort_4096": {
+          "scheduled": 16,
+          "correct": 0,
+          "capped": 0,
+          "finished_incorrect_valid_json": 16
+        }
+      },
+      "scheduled": 64,
+      "offered": 64,
+      "transport_valid": 64,
+      "correct": 24,
+      "capped": 2,
+      "timeout": 0,
+      "finished_incorrect_valid_json": 38,
+      "latency_all": {
+        "e2e_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 39746.176721,
+          "p95": 49779.7488181
+        },
+        "tpot_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 110.7547807716895,
+          "p95": 225.35025538963927
+        },
+        "ttft_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 10868.927995,
+          "p95": 39704.636680049996
+        }
+      },
+      "latency_correct": {
+        "e2e_ms": {
+          "eligible": 24,
+          "excluded": 0,
+          "p50": 29945.092239999998,
+          "p95": 43978.292419100006
+        },
+        "tpot_ms": {
+          "eligible": 24,
+          "excluded": 0,
+          "p50": 124.77148802603237,
+          "p95": 225.35025538963927
+        },
+        "ttft_ms": {
+          "eligible": 24,
+          "excluded": 0,
+          "p50": 9019.882139,
+          "p95": 31446.764171799998
+        }
+      }
+    },
+    "P1": {
+      "strata": {
+        "lookup_24576": {
+          "scheduled": 16,
+          "correct": 9,
+          "capped": 0,
+          "finished_incorrect_valid_json": 7
+        },
+        "lookup_4096": {
+          "scheduled": 16,
+          "correct": 13,
+          "capped": 0,
+          "finished_incorrect_valid_json": 3
+        },
+        "sort_24576": {
+          "scheduled": 16,
+          "correct": 0,
+          "capped": 2,
+          "finished_incorrect_valid_json": 14
+        },
+        "sort_4096": {
+          "scheduled": 16,
+          "correct": 0,
+          "capped": 0,
+          "finished_incorrect_valid_json": 16
+        }
+      },
+      "scheduled": 64,
+      "offered": 64,
+      "transport_valid": 64,
+      "correct": 22,
+      "capped": 2,
+      "timeout": 0,
+      "finished_incorrect_valid_json": 40,
+      "latency_all": {
+        "e2e_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 39742.02115449999,
+          "p95": 52518.9022038
+        },
+        "tpot_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 107.36777801879191,
+          "p95": 181.77721437604524
+        },
+        "ttft_ms": {
+          "eligible": 64,
+          "excluded": 0,
+          "p50": 11087.7729875,
+          "p95": 41480.10433060001
+        }
+      },
+      "latency_correct": {
+        "e2e_ms": {
+          "eligible": 22,
+          "excluded": 0,
+          "p50": 27947.161739999996,
+          "p95": 44129.477583449996
+        },
+        "tpot_ms": {
+          "eligible": 22,
+          "excluded": 0,
+          "p50": 111.01796650666667,
+          "p95": 183.5488535763795
+        },
+        "ttft_ms": {
+          "eligible": 22,
+          "excluded": 0,
+          "p50": 10437.860765500001,
+          "p95": 27928.943403150002
+        }
+      }
+    }
+  },
+  "paired_correctness": {
+    "lookup_24576": {
+      "both_correct": 9,
+      "neither_correct": 5,
+      "p0_only": 2,
+      "p1_only": 0
+    },
+    "lookup_4096": {
+      "both_correct": 13,
+      "neither_correct": 3,
+      "p0_only": 0,
+      "p1_only": 0
+    },
+    "sort_24576": {
+      "both_correct": 0,
+      "neither_correct": 16,
+      "p0_only": 0,
+      "p1_only": 0
+    },
+    "sort_4096": {
+      "both_correct": 0,
+      "neither_correct": 16,
+      "p0_only": 0,
+      "p1_only": 0
+    }
+  },
+  "diagnosis_capped": 4,
+  "warmup_capped": 1,
+  "selected_prompt": null,
+  "confirmation": {
+    "status": "unoffered_after_diagnostic_stop",
+    "planned_pairs": 6,
+    "observed_pairs": 0,
+    "fp8_offered": 0,
+    "goodput_ratio": null,
+    "ratio_ci95": null,
+    "measured_fp8_geometry": null
+  },
+  "cleanup": {
+    "permanent_deletion_verified": true
+  },
+  "cost": {
+    "compute_modeled_usd": "1.61",
+    "storage_upper_usd": "0.01",
+    "modeled_total_usd": "1.62",
+    "contingency_usd": "0.25",
+    "conservative_total_usd": "1.87",
+    "provider_billed_usd": null,
+    "billing_status": "unposted_at_read"
+  },
+  "observability": {
+    "passed_queries": 10,
+    "native_sampling": "one cell-end snapshot per recorded cell, after drain"
+  }
+}

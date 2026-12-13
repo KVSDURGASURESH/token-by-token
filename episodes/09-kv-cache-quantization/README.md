@@ -24,7 +24,7 @@ Count correct work and qualify the baseline before adopting a serving optimizati
 
 **Can we keep the memory savings—and get more correct work?**
 
-This is an open question, not a promise that Episode10 tests cache compression. The preserved two-host design remains planned for Episode10. Current campaign resource upper is $16.1016 including all 13 allocations and cleanup, with billing pending; it is not an invoice. Historical cumulative estimates are not added to it.
+[Episode10](../10-kv-cache-correctness/README.md) follows this question with a separate KV-cache correctness diagnostic: its qualification failed, and no primary optimization result is available. The reviewed two-host design is preserved unexecuted in the [unnumbered future queue](../../docs/roadmap.md#unnumbered-deferred-future-queue), because exact topology and a priced launch window remain unverified. Historical evidence retains the planning labels that applied when it was recorded. Current campaign resource upper is $16.1016 including all 13 allocations and cleanup, with billing pending; it is not an invoice. Historical cumulative estimates are not added to it.
 
 ## Ownership, revisions and release
 

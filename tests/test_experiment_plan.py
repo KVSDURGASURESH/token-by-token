@@ -52,15 +52,21 @@ def test_catalog_is_exact_canonical_zero_through_sixteen():
 
 
 def assert_catalog_native_capabilities(catalog):
-    """Only recorded Episode09 lacks a native template beside historical Ep00."""
+    """Recorded Episode08/09/10 guides expose aggregate learning, not native templates."""
     episodes = catalog["episodes"][1:]
     references = [e["templateId"] for e in episodes if "templateId" in e]
     assert len(references) == len(set(references))
     assert set(references) <= set(TEMPLATES)
-    assert set(TEMPLATES) - set(references) == {"episode-15-saturation"}
+    assert set(TEMPLATES) - set(references) == {"episode-15-saturation", "episode-9-multi-node-parallelism", "episode-8-single-node-parallelism"}
     aggregate_only = [e for e in episodes if "templateId" not in e]
-    assert [e["number"] for e in aggregate_only] == [9]
-    episode = aggregate_only[0]
+    assert [e["number"] for e in aggregate_only] == [8, 9, 10]
+    diagnostic = aggregate_only[2]
+    assert diagnostic["status"] == "available"
+    assert diagnostic["guide"] == "episodes/10-kv-cache-correctness/README.md"
+    assert "aggregate arithmetic replay" in diagnostic["evidence"]
+    assert "native rerun not public" in diagnostic["evidence"]
+    assert (ROOT / diagnostic["guide"]).is_file()
+    episode = aggregate_only[1]
     assert episode["status"] == "available"
     assert episode["guide"] == "episodes/09-kv-cache-quantization/README.md"
     assert "aggregate arithmetic replay" in episode["evidence"]

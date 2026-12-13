@@ -81,9 +81,9 @@ and show **Unavailable** rather than zero when evidence is incomplete.
 
 ### 8. Parallelism within one node
 
-Study A compares DP replicas and TP partitioning on a fixed model and GPU budget; add PP only when model fit or topology justifies it. Study B uses one MoE model to compare supported EP and compatible DP/TP/EP combinations, measuring expert balance and all-to-all overhead. Do not pool different models or hardware budgets.
+Recorded same-host request-level DP versus TP on the same two H100s: seven complete paired blocks. Aggregate replay is public; native reproduction is unavailable. Other DP/TP/PP/EP combinations are possible extensions, not additional recorded results. See the [recorded Episode08 guide](../episodes/08-parallelism-within-one-node/README.md).
 
-**Evidence:** GPU/NVLink/PCIe topology, placement, memory per rank, collective time/bytes, PP stage balance when used, expert skew/all-to-all overhead, request tails, goodput and cost.
+**Evidence:** Seven complete paired blocks; the interrupted eighth TP leg is supplementary and the two communication-trace legs were unrun. Published aggregate replay verifies arithmetic, not native performance or a causal communication mechanism.
 
 ### 9. KV-cache quantization
 
@@ -91,13 +91,13 @@ Two separate recorded studies compare BF16 and FP8 KV caches with BF16 model wei
 
 **Evidence:** Exact per-arm cache identity and capacity, strict streamed-response validation, per-item correctness, paired-block goodput and uncertainty, quality non-inferiority, latency eligibility, finite-batch capacity bounds and full campaign cost including cleanup.
 
-### 10. Parallelism across nodes
+### 10. KV-cache correctness diagnostics
 
-Carry forward the reviewed original Episode09 two-host design without changing its scientific contract: two RTX A6000 Ampere 48 GB GPUs per host, TP2 within a bridged NVLink host versus TP2 across hosts with InfiniBand. Queue as Episode10; require exact topology verification and a valid priced launch window before running.
+The [Episode10 guide](../episodes/10-kv-cache-correctness/README.md) records the corrected Qwen3-32B/H200 campaign:247 correct,52 wrong normal stops and53 capped responses among352 measured requests. All299 normal-stop responses matched the answer-free schema. Validation46/64 and acceptance5/8 BF16,4/8 FP8 failed qualification, leaving confirmation unoffered. BF16 and FP8 had147456 and294912 slots at36GiB logical cache each; higher correct goodput in four FP8 diagnostic cells is descriptive, not a qualified optimization result. The package provides aggregate arithmetic verification, sanitized observed telemetry/configuration and separate fresh instructional fixtures, not native benchmark reproduction.
 
-**Evidence:** Verified GPU placement, within-host NVLink bridge, cross-host InfiniBand transport and link speed, communication costs, matched full-inference quality and latency/goodput, failures and complete cleanup cost.
+**Evidence:** Quality denominators including all failures/caps, separate historical protocols, diagnostic cell windows, native logical/physical cache-byte audits, observed graph settings, latency eligibility and complete lifecycle cost through verified deletion. No primary ratio or confidence interval is available.
 
-The original reviewed two-host design and its historical study identity are preserved. The previously planned prefill/decode disaggregation topic is retired because Episode07 already recorded that comparison; its historical evidence is unchanged.
+The displaced two-host study is preserved in the unnumbered future queue below.
 
 ### 11. Slurm and Kubernetes orchestration
 
@@ -153,3 +153,9 @@ Each later topic can produce a concept post and a measured lab note. Do not publ
 - [Slurm and Kubernetes](https://slurm.schedmd.com/kubernetes.html) and [Kubernetes workload controllers](https://kubernetes.io/docs/concepts/workloads/controllers/): scheduling and service roles.
 
 These sources define mechanisms and interfaces. The experiments and acceptance criteria above are our proposed learning plan.
+
+## Unnumbered deferred future queue
+
+**Two-host parallelism — unexecuted:** The reviewed original Episode09 design remains unchanged:two RTX A6000 Ampere48GB GPUs per host, tensor parallelism within a bridged NVLink host versus across hosts with InfiniBand. Exact GPU placement, bridge, transport/link speed and priced availability remain unverified. Its historical template identity and scientific contract remain retained; it has no new assigned numbered slot or run authority. The prefill/decode disaggregation topic remains recorded in Episode07 rather than planned again.
+
+Episode10 records KV-cache correctness diagnostics; the exact two-host topology and priced launch window remain unverified. Episodes11–16 retain their existing planned topics.

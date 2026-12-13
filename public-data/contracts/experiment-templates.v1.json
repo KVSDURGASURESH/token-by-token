@@ -107,7 +107,7 @@
       "suggestedControls": [
         "parallelism"
       ],
-      "note": "Network and placement are part of the experiment contract."
+      "note": "Network and placement are part of the experiment contract. Preserved reviewed design: unexecuted, unnumbered deferred future queue; not the recorded Episode10 diagnostic. Exact topology and priced launch window remain unverified."
     },
     {
       "id": "episode-7-disaggregation-routing",

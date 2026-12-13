@@ -1,0 +1,558 @@
+[
+  {
+    "id": "lookup-1",
+    "evidence_class": "instructional_fixture_no_model_outputs",
+    "family": "lookup",
+    "input": {
+      "records": [
+        {
+          "key": "key1",
+          "value": "3e018b53"
+        },
+        {
+          "key": "key7",
+          "value": "326aff58"
+        },
+        {
+          "key": "key25",
+          "value": "672cf41f"
+        },
+        {
+          "key": "key15",
+          "value": "733fcbd3"
+        },
+        {
+          "key": "key31",
+          "value": "e8c6bb20"
+        },
+        {
+          "key": "key45",
+          "value": "243c6794"
+        },
+        {
+          "key": "key42",
+          "value": "c9a9e7d0"
+        },
+        {
+          "key": "key6",
+          "value": "df4b666d"
+        },
+        {
+          "key": "key17",
+          "value": "495ae47e"
+        },
+        {
+          "key": "key21",
+          "value": "aa16758e"
+        },
+        {
+          "key": "key11",
+          "value": "9ca179ba"
+        },
+        {
+          "key": "key23",
+          "value": "cf53ac88"
+        },
+        {
+          "key": "key4",
+          "value": "1021bd70"
+        },
+        {
+          "key": "key39",
+          "value": "6aae08d6"
+        },
+        {
+          "key": "key27",
+          "value": "af075132"
+        },
+        {
+          "key": "key38",
+          "value": "fc8dc263"
+        },
+        {
+          "key": "key30",
+          "value": "29dffda3"
+        },
+        {
+          "key": "key32",
+          "value": "aa6fd622"
+        },
+        {
+          "key": "key36",
+          "value": "0b81b672"
+        },
+        {
+          "key": "key3",
+          "value": "02f123e3"
+        },
+        {
+          "key": "key16",
+          "value": "b5b14e80"
+        },
+        {
+          "key": "key34",
+          "value": "633e11b5"
+        },
+        {
+          "key": "key43",
+          "value": "e189d6e0"
+        },
+        {
+          "key": "key28",
+          "value": "9b80ff91"
+        },
+        {
+          "key": "key8",
+          "value": "af5c4c1b"
+        },
+        {
+          "key": "key35",
+          "value": "f7938059"
+        },
+        {
+          "key": "key5",
+          "value": "0418a543"
+        },
+        {
+          "key": "key40",
+          "value": "e772ab91"
+        },
+        {
+          "key": "key26",
+          "value": "33136906"
+        },
+        {
+          "key": "key12",
+          "value": "4f9a5692"
+        },
+        {
+          "key": "key46",
+          "value": "03f52478"
+        },
+        {
+          "key": "key24",
+          "value": "a74d7edb"
+        },
+        {
+          "key": "key44",
+          "value": "722727b5"
+        },
+        {
+          "key": "key37",
+          "value": "7767329f"
+        },
+        {
+          "key": "key9",
+          "value": "f5a23c99"
+        },
+        {
+          "key": "key14",
+          "value": "9b2ead2a"
+        },
+        {
+          "key": "key41",
+          "value": "7c912331"
+        },
+        {
+          "key": "key47",
+          "value": "f3174de6"
+        },
+        {
+          "key": "key19",
+          "value": "b90c0289"
+        },
+        {
+          "key": "key10",
+          "value": "511d2db7"
+        },
+        {
+          "key": "key20",
+          "value": "5c4c9044"
+        },
+        {
+          "key": "key22",
+          "value": "d713c75e"
+        },
+        {
+          "key": "key33",
+          "value": "6bc69419"
+        },
+        {
+          "key": "key13",
+          "value": "3e3a62e1"
+        },
+        {
+          "key": "key0",
+          "value": "8b516335"
+        },
+        {
+          "key": "key2",
+          "value": "91124017"
+        },
+        {
+          "key": "key29",
+          "value": "3d8bf5e2"
+        },
+        {
+          "key": "key18",
+          "value": "9d48f42b"
+        }
+      ],
+      "requested_keys": [
+        "key25",
+        "key44",
+        "key33",
+        "key17",
+        "key35",
+        "key27",
+        "key10",
+        "key37",
+        "key7",
+        "key5",
+        "key43",
+        "key14",
+        "key12",
+        "key9",
+        "key26",
+        "key46"
+      ]
+    },
+    "schema": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$"
+      }
+    }
+  },
+  {
+    "id": "lookup-2",
+    "evidence_class": "instructional_fixture_no_model_outputs",
+    "family": "lookup",
+    "input": {
+      "records": [
+        {
+          "key": "key40",
+          "value": "ce1fbd44"
+        },
+        {
+          "key": "key0",
+          "value": "f312e978"
+        },
+        {
+          "key": "key28",
+          "value": "a5400983"
+        },
+        {
+          "key": "key17",
+          "value": "d3aee06c"
+        },
+        {
+          "key": "key5",
+          "value": "822d2ceb"
+        },
+        {
+          "key": "key44",
+          "value": "3e1e1f6c"
+        },
+        {
+          "key": "key32",
+          "value": "5b04ccb6"
+        },
+        {
+          "key": "key9",
+          "value": "efe926cb"
+        },
+        {
+          "key": "key24",
+          "value": "7fcf8d74"
+        },
+        {
+          "key": "key21",
+          "value": "fd0c0aa1"
+        },
+        {
+          "key": "key46",
+          "value": "ad4e7f6b"
+        },
+        {
+          "key": "key25",
+          "value": "9a28f9e6"
+        },
+        {
+          "key": "key3",
+          "value": "cdb9d187"
+        },
+        {
+          "key": "key47",
+          "value": "1cbb9129"
+        },
+        {
+          "key": "key27",
+          "value": "290807c7"
+        },
+        {
+          "key": "key20",
+          "value": "34257666"
+        },
+        {
+          "key": "key26",
+          "value": "6f31e47a"
+        },
+        {
+          "key": "key42",
+          "value": "09b6c749"
+        },
+        {
+          "key": "key36",
+          "value": "0d5fd9c5"
+        },
+        {
+          "key": "key22",
+          "value": "0c1e0bce"
+        },
+        {
+          "key": "key14",
+          "value": "adff8304"
+        },
+        {
+          "key": "key45",
+          "value": "9bcd65cc"
+        },
+        {
+          "key": "key1",
+          "value": "a6ec710a"
+        },
+        {
+          "key": "key39",
+          "value": "b13baed8"
+        },
+        {
+          "key": "key6",
+          "value": "77ea6e04"
+        },
+        {
+          "key": "key10",
+          "value": "81d9daab"
+        },
+        {
+          "key": "key15",
+          "value": "a0301507"
+        },
+        {
+          "key": "key7",
+          "value": "34b46f41"
+        },
+        {
+          "key": "key8",
+          "value": "06bba7d7"
+        },
+        {
+          "key": "key19",
+          "value": "b1d4b477"
+        },
+        {
+          "key": "key37",
+          "value": "42ae5158"
+        },
+        {
+          "key": "key41",
+          "value": "62e40f68"
+        },
+        {
+          "key": "key13",
+          "value": "e32851b5"
+        },
+        {
+          "key": "key2",
+          "value": "02751304"
+        },
+        {
+          "key": "key30",
+          "value": "5c19f7b5"
+        },
+        {
+          "key": "key23",
+          "value": "8a36e7ee"
+        },
+        {
+          "key": "key38",
+          "value": "74ab9294"
+        },
+        {
+          "key": "key33",
+          "value": "026b1949"
+        },
+        {
+          "key": "key16",
+          "value": "f958a3d2"
+        },
+        {
+          "key": "key18",
+          "value": "b55901c6"
+        },
+        {
+          "key": "key29",
+          "value": "183ec6ea"
+        },
+        {
+          "key": "key31",
+          "value": "41c1014d"
+        },
+        {
+          "key": "key4",
+          "value": "cf61ed60"
+        },
+        {
+          "key": "key43",
+          "value": "3d52450c"
+        },
+        {
+          "key": "key34",
+          "value": "5b37e8cf"
+        },
+        {
+          "key": "key35",
+          "value": "e52ffaf8"
+        },
+        {
+          "key": "key11",
+          "value": "e0c9161f"
+        },
+        {
+          "key": "key12",
+          "value": "6b52b8af"
+        }
+      ],
+      "requested_keys": [
+        "key27",
+        "key39",
+        "key38",
+        "key41",
+        "key21",
+        "key15",
+        "key6",
+        "key23",
+        "key1",
+        "key25",
+        "key8",
+        "key18",
+        "key13",
+        "key46",
+        "key4",
+        "key36"
+      ]
+    },
+    "schema": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$"
+      }
+    }
+  },
+  {
+    "id": "sort-1",
+    "evidence_class": "instructional_fixture_no_model_outputs",
+    "family": "sort",
+    "input": {
+      "codes": [
+        "ef5c519a",
+        "bc94bf61",
+        "e40ab5d2",
+        "449c5989",
+        "de2ef350",
+        "09624b19",
+        "a257f51e",
+        "86264913",
+        "da8749d5",
+        "54b0e1de",
+        "d80cd166",
+        "4baf1122",
+        "16edc807",
+        "35b99934",
+        "b242c13b",
+        "fb7c72a7",
+        "8f2c085c",
+        "29ff2b20",
+        "c80a2f4c",
+        "0b551f29",
+        "f27f7aa8",
+        "bee93901",
+        "54286194",
+        "72a6841b",
+        "985e656d",
+        "a7cacf45",
+        "9110e2b4",
+        "77d02f8b",
+        "5659fc0d",
+        "acf10670",
+        "7e04434a",
+        "2c80d56c"
+      ]
+    },
+    "schema": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$"
+      }
+    }
+  },
+  {
+    "id": "sort-2",
+    "evidence_class": "instructional_fixture_no_model_outputs",
+    "family": "sort",
+    "input": {
+      "codes": [
+        "1d24b8db",
+        "b356e143",
+        "b320d686",
+        "7fee2495",
+        "5c9c6383",
+        "8916c169",
+        "791bfde5",
+        "36ea7950",
+        "0d1588c4",
+        "184a07c0",
+        "c28e24f5",
+        "46437efb",
+        "290a4d41",
+        "cc27176a",
+        "1118b4f5",
+        "f8d47b1c",
+        "998cb1eb",
+        "5f7b8017",
+        "b661c397",
+        "b1d384d0",
+        "66a53818",
+        "a2f3e9b0",
+        "a86973f1",
+        "a3fc7172",
+        "b3e31a5d",
+        "f1452d43",
+        "d9bf249c",
+        "5fec6b89",
+        "496c5fe4",
+        "d4f2a935",
+        "10b41545",
+        "ee6dc151"
+      ]
+    },
+    "schema": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$"
+      }
+    }
+  }
+]

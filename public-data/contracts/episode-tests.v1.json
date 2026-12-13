@@ -162,10 +162,10 @@
     },
     {
       "episode": 9,
-      "title": "Multi-node parallelism",
+      "title": "Historical rehearsal pack: Multi-node parallelism",
       "track": "topology",
       "objective": "Compare profiles already deployed on documented multi-node layouts.",
-      "limitation": "Node placement, network transport and collective telemetry must be supplied by the operator.",
+      "limitation": "Node placement, network transport and collective telemetry must be supplied by the operator. Retained compatibility pack ID; consult the canonical episode catalog for current numbering. This is not the recorded Episode09 or Episode10 evidence.",
       "cells": [
         {
           "id": "multi-node-observable",
@@ -178,10 +178,10 @@
     },
     {
       "episode": 10,
-      "title": "Slurm and Kubernetes",
+      "title": "Historical rehearsal pack: Slurm and Kubernetes",
       "track": "platform",
       "objective": "Exercise service reachability for profiles hosted by the declared orchestration platforms.",
-      "limitation": "This does not submit Slurm jobs, mutate Kubernetes, test autoscaling, or validate recovery; platform adapters and evidence are external.",
+      "limitation": "This does not submit Slurm jobs, mutate Kubernetes, test autoscaling, or validate recovery; platform adapters and evidence are external. Retained compatibility pack ID; consult the canonical episode catalog for current numbering. This is not the recorded Episode09 or Episode10 evidence.",
       "cells": [
         {
           "id": "platform-service",
@@ -302,5 +302,5 @@
     }
   ],
   "episodeNumberingVersion": "episode-catalog.v2",
-  "compatibility": "Historical episode-suite results retain episode-catalog.v1 IDs; use previousEpisode plus the catalog mapping when comparing them with current plans."
+  "compatibility": "Historical episode-suite results retain episode-catalog.v1 IDs; use previousEpisode plus the catalog mapping when comparing them with current plans. Rehearsal pack IDs are retained compatibility identifiers, not the current release queue. Episode09 is recorded KV-cache quantization; Episode10 is recorded KV-cache correctness diagnostics. The historical multi-node pack is an unexecuted unnumbered future study, and its retained ID does not assign it Episode09 or Episode10. Episodes11\u201316 retain the canonical catalog topics; these endpoint probes are not recorded evidence or native benchmark reproduction."
 }

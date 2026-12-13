@@ -1,0 +1,147 @@
+{
+  "schema": "token-by-token.episode10.recovery-evidence.v1",
+  "evidence_class": "recorded_native",
+  "protocol_id": "EP10-BASELINE-REASONING-R1",
+  "status": "failed_canary_qualification",
+  "profile": {
+    "name": "R",
+    "weights": "BF16",
+    "KV": "BF16",
+    "thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "seed": 1909,
+    "total_generation_cap": 4096
+  },
+  "populations": {
+    "warmup": {
+      "scheduled": 96,
+      "offered": 4,
+      "unoffered": 92,
+      "qualified_correct": 3,
+      "failed": 1
+    },
+    "S": {
+      "scheduled": 8,
+      "offered": 8,
+      "unoffered": 0,
+      "qualified_correct": 6,
+      "failed": 2
+    },
+    "D": {
+      "scheduled": 128,
+      "offered": 0,
+      "unoffered": 128,
+      "qualified_correct": 0,
+      "failed": 0
+    },
+    "V": {
+      "scheduled": 64,
+      "offered": 0,
+      "unoffered": 64,
+      "qualified_correct": 0,
+      "failed": 0
+    },
+    "A": {
+      "scheduled": 16,
+      "offered": 0,
+      "unoffered": 16,
+      "qualified_correct": 0,
+      "failed": 0
+    },
+    "C": {
+      "scheduled": 384,
+      "offered": 0,
+      "unoffered": 384,
+      "qualified_correct": 0,
+      "failed": 0
+    }
+  },
+  "canary_by_stratum": {
+    "lookup:4096": {
+      "offered": 2,
+      "correct": 2
+    },
+    "lookup:24576": {
+      "offered": 2,
+      "correct": 2
+    },
+    "sort:4096": {
+      "offered": 2,
+      "correct": 2
+    },
+    "sort:24576": {
+      "offered": 2,
+      "correct": 0
+    }
+  },
+  "canary_required_correct": 8,
+  "failure_signatures": [
+    {
+      "population": "canary",
+      "family": "sort",
+      "input_tokens": 24576,
+      "finish_reason": "stop",
+      "required_codes": 32,
+      "returned_codes": 31,
+      "omissions": 1,
+      "extras": 0,
+      "remaining_codes_ordered": true,
+      "completion_tokens": 2559,
+      "reasoning_tokens": 2302,
+      "unused_generation_budget": 1537,
+      "expected_compact_answer_tokens": 264
+    },
+    {
+      "population": "canary",
+      "family": "sort",
+      "input_tokens": 24576,
+      "finish_reason": "length",
+      "completion_tokens": 4096,
+      "reasoning_tokens": 4096,
+      "final_characters": 0,
+      "expected_compact_answer_tokens": 264
+    }
+  ],
+  "discarded_warmup": {
+    "correct": 3,
+    "offered": 4,
+    "counts_for_qualification": false,
+    "failure": "normal-stop sort/4096 array omitted one code"
+  },
+  "confirmation": {
+    "pairs": 0,
+    "ratio": null,
+    "confidence_interval": null,
+    "optimization_claim_allowed": false
+  },
+  "lifecycle": {
+    "allocations": 1,
+    "elapsed_to_verified_absence_seconds": 439.4116665,
+    "immutable_export_artifacts_verified": 15352,
+    "permanent_deletion_verified": true
+  },
+  "cost": {
+    "recovery_compute_modeled_usd": "0.6456910321625",
+    "recovery_storage_modeled_usd": "0.0036617638875",
+    "prior_compute_plus_storage_modeled_usd": "1.621814505632377777777777777",
+    "recovery_guard_upper_including_contingency_usd": "0.89935279605",
+    "recovery_fixed_contingency_usd": "0.25",
+    "recovery_compute_plus_storage_modeled_usd": "0.64935279605",
+    "cumulative_compute_plus_storage_modeled_usd": "2.271167301682377777777777777",
+    "provisional_balance_delta_usd": "0.3813344981",
+    "billing_status": "unposted; provisional balance delta is not a settled invoice",
+    "elapsed_allocation_to_verified_absence_seconds": 439.4116665
+  },
+  "limits": [
+    "Single eight-request BF16 canary, sharing one C8 process/window; no independent confirmation pairs.",
+    "R combines thinking, sampling and a larger total generation cap; isolated thinking causality is unidentified.",
+    "No N profile, FP8, D, V, A or C offers in this allocation.",
+    "No optimization effect, paired ratio, confidence interval or production qualification is available.",
+    "Original nonthinking diagnosis and this separate allocation are not a controlled causal comparison.",
+    "Unposted billing; balance delta is provisional.",
+    "Final-only TPOT unavailable; total-token/final-timestamp ratios are excluded."
+  ]
+}

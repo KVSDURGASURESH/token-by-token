@@ -1,0 +1,723 @@
+{
+  "setup_observations": {
+    "gpu": "NVIDIA H200",
+    "versions": {
+      "sglang": "0.5.23",
+      "flashinfer-python": "0.7.2"
+    },
+    "verified_model_metadata_and_weight_files": 21,
+    "deployed_source_bindings": 19,
+    "scope": "Bootstrap observations only; server/model inference did not start; no native KV geometry or performance observation"
+  },
+  "schema": "episode10.public-terminal-projection.r3",
+  "protocol_id": "EP10-SCHEMA-BUDGET-R3",
+  "evidence_class": "recorded_pre_inference_lifecycle",
+  "status": "preflight_checker_error_no_inference",
+  "execution": {
+    "allocations": 1,
+    "retries": 0,
+    "engine_starts": 0,
+    "warmup_offers": 0,
+    "measured_offers": 0,
+    "scored_rows": 0,
+    "scheduled_offers": 976,
+    "unoffered": 976,
+    "observed_model_failures": 0,
+    "observed_accuracy": null
+  },
+  "phases": [
+    {
+      "phase": "warmup",
+      "scheduled": 112,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 112,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    },
+    {
+      "phase": "P",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    },
+    {
+      "phase": "D",
+      "scheduled": 256,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 256,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    },
+    {
+      "phase": "V",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    },
+    {
+      "phase": "A",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    },
+    {
+      "phase": "C",
+      "scheduled": 512,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 512,
+      "observed_failures": 0,
+      "observed_accuracy": null,
+      "accuracy_status": "unmeasured; no offers"
+    }
+  ],
+  "by_phase_arm_stratum": [
+    {
+      "phase": "warmup",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 15,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 15,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 15,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 15,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 15,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 15,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 15,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 15,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "FP8",
+      "stratum": "lookup:4096",
+      "scheduled": 13,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 13,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "FP8",
+      "stratum": "sort:4096",
+      "scheduled": 13,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 13,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "FP8",
+      "stratum": "lookup:24576",
+      "scheduled": 13,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 13,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "warmup",
+      "arm": "FP8",
+      "stratum": "sort:24576",
+      "scheduled": 13,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 13,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "P",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 4,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 4,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "P",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 4,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 4,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "P",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 4,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 4,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "P",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 4,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 4,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "FP8",
+      "stratum": "lookup:4096",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "FP8",
+      "stratum": "sort:4096",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "FP8",
+      "stratum": "lookup:24576",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "D",
+      "arm": "FP8",
+      "stratum": "sort:24576",
+      "scheduled": 32,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 32,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "V",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "V",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "V",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "V",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 16,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 16,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "FP8",
+      "stratum": "lookup:4096",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "FP8",
+      "stratum": "sort:4096",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "FP8",
+      "stratum": "lookup:24576",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "A",
+      "arm": "FP8",
+      "stratum": "sort:24576",
+      "scheduled": 2,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 2,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "BF16",
+      "stratum": "lookup:4096",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "BF16",
+      "stratum": "sort:4096",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "BF16",
+      "stratum": "lookup:24576",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "BF16",
+      "stratum": "sort:24576",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "FP8",
+      "stratum": "lookup:4096",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "FP8",
+      "stratum": "sort:4096",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "FP8",
+      "stratum": "lookup:24576",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    },
+    {
+      "phase": "C",
+      "arm": "FP8",
+      "stratum": "sort:24576",
+      "scheduled": 64,
+      "offered": 0,
+      "terminal": 0,
+      "correct": 0,
+      "unoffered": 64,
+      "observed_failures": 0,
+      "observed_accuracy": null
+    }
+  ],
+  "primary": {
+    "available": false,
+    "ratio": null,
+    "ci95": null,
+    "completed_pairs": 0,
+    "planned_pairs": 8,
+    "reason": "No inference requests or confirmation windows; all planned identities unoffered. No zeros substituted for measured rates."
+  },
+  "missingness": {
+    "model_outputs": "not generated",
+    "native_queue_KV_GPU_series": "not started",
+    "TTFT": null,
+    "E2E": null,
+    "p95": null,
+    "p99": null,
+    "final_TPOT": null,
+    "native_KV_density": null,
+    "throughput": null,
+    "quality_gates": "not evaluated; all P/D/V/A/C unoffered"
+  },
+  "native_support": "unverified; early think close was incorrectly rejected by checker; no at-budget/full native proof",
+  "permanent_deletion_verified": true,
+  "cost": {
+    "currency": "USD",
+    "elapsed_to_first_verified_absence_seconds": "397.849805959",
+    "hourly_model_gpu": "5.29",
+    "hourly_storage_upper": "0.03",
+    "compute_modeled_usd": "0.5846181870897527777777777778",
+    "storage_upper_modeled_usd": "0.003315415049658333333333333333",
+    "new_time_based_modeled_usd": "0.5879336021394111111111111111",
+    "new_fixed_non_time_allowance_usd": "0.25",
+    "new_full_conservative_modeled_usd": "0.8379336021394111111111111111",
+    "all_setup_and_failure_costs_included": true,
+    "previous_attributed_compute_storage_modeled_usd": "2.271167301682377777777777777",
+    "previous_fixed_contingencies_not_attributed_expense_usd": "0.50",
+    "combined_prior_time_cost_plus_new_full_model_usd": "3.1091009038217888888888888881",
+    "combined_time_based_models_excluding_all_fixed_allowances_usd": "2.8591009038217888888888888881",
+    "alternative_including_all_historical_fixed_contingencies_usd": "3.6091009038217888888888888881",
+    "alternative_status": "Conservative assumption subtotal only, not incurred or posted expense; includes old fixed contingencies separately.",
+    "provisional_balance_delta_usd": "0.4682976898",
+    "posted_run_invoice_usd": null,
+    "invoice_status": "unavailable; provisional balance movement is not an attributed invoice",
+    "usd_per_correct": null,
+    "dollar_per_correct_reason": "No offered or correct inference requests; no denominator. Fixed allowance is a modeled reserve, not an observed fee/tax charge.",
+    "model_precision_note": "Conservative cost retains terminal Decimal rounding; independent elapsed*5.32/3600 +.25 agrees within 1e-26."
+  },
+  "history": {
+    "original_bf16_prompt_diagnosis": {
+      "P0": {
+        "correct": 24,
+        "offered": 64,
+        "sorting_correct": 0,
+        "sorting_offered": 32
+      },
+      "P1": {
+        "correct": 22,
+        "offered": 64,
+        "sorting_correct": 0,
+        "sorting_offered": 32
+      }
+    },
+    "previous_recovery": {
+      "protocol_id": "EP10-BASELINE-REASONING-R1",
+      "correct": 6,
+      "offered": 8,
+      "required_correct": 8,
+      "by_stratum": {
+        "lookup:4096": {
+          "offered": 2,
+          "correct": 2
+        },
+        "lookup:24576": {
+          "offered": 2,
+          "correct": 2
+        },
+        "sort:4096": {
+          "offered": 2,
+          "correct": 2
+        },
+        "sort:24576": {
+          "offered": 2,
+          "correct": 0
+        }
+      },
+      "failure_signatures": [
+        {
+          "population": "canary",
+          "family": "sort",
+          "input_tokens": 24576,
+          "finish_reason": "stop",
+          "required_codes": 32,
+          "returned_codes": 31,
+          "omissions": 1,
+          "extras": 0,
+          "remaining_codes_ordered": true,
+          "completion_tokens": 2559,
+          "reasoning_tokens": 2302,
+          "unused_generation_budget": 1537,
+          "expected_compact_answer_tokens": 264
+        },
+        {
+          "population": "canary",
+          "family": "sort",
+          "input_tokens": 24576,
+          "finish_reason": "length",
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4096,
+          "final_characters": 0,
+          "expected_compact_answer_tokens": 264
+        }
+      ],
+      "warmup_correct": 3,
+      "warmup_offered": 4,
+      "measured_scheduled": 600,
+      "measured_unoffered": 592,
+      "FP8_offered": 0
+    },
+    "limits": "Historical protocols/cases/allocations differ. These are prior negative baseline findings, not R3 observations or a controlled cross-protocol causal comparison."
+  },
+  "suitability": {
+    "substantial_benchmark_goal_met": false,
+    "compression_comparison_available": false,
+    "improvement_claim_allowed": false,
+    "standalone_success_episode_supported": false,
+    "truthful_correction_or_status_material_supported": true,
+    "assessment": "The owner’s substantial benchmark goal remains unmet. Verified cleanup and a diagnosed checker error do not supply a BF16/FP8 comparison or performance improvement. Publication materials can be corrected truthfully; this record cannot be presented as a successful benchmark."
+  },
+  "post_terminal_correction": {
+    "operational_revision": "checker-fix-r1",
+    "status": "free_correction_prepared_native_pending_no_paid_authority",
+    "scientific_protocol_changed": false,
+    "sealed_R3_unchanged": true,
+    "new_paid_actions": false,
+    "new_allocation_count": 0,
+    "correction": "Allow early </think>151668 while EOS151645 stays blocked before max budget; unchanged at-budget forced closing-token and final-grammar checks.",
+    "focused_regression": {
+      "status": "pass",
+      "evidence_class": "offline_CPU_actual_checker_assertions_and_pinned_reasoner_source_with_numpy_mask_fixture",
+      "native_CUDA_not_verified": true
+    },
+    "native_checks_pending": true,
+    "actual_benchmark_outcome_changed": false,
+    "source_receipt_sha256": "b0dcf5bc0950214be84424b8d3360ba937f41e32454b7a35d79b401e26c64904",
+    "limit": "Subsequent free correction only; no native GPU execution or new paid authority. Original no-offer R3 result remains unchanged."
+  }
+}

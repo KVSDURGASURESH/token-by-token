@@ -152,14 +152,15 @@
       "number": 8,
       "previousNumber": 12,
       "title": "Parallelism within one node",
-      "summary": "Two studies on a fixed GPU budget: DP/TP layouts, then MoE expert parallelism and load balance.",
-      "status": "planned",
-      "evidence": "Planned — no measurements",
+      "summary": "Recorded same-host DP versus TP comparison: seven complete paired blocks on the same two H100s; aggregate arithmetic replay is public, native GPU reproduction is unavailable.",
+      "status": "available",
+      "evidence": "Recorded seven-pair same-host study; aggregate arithmetic replay available, native rerun not public",
       "roadmapAnchor": "parallelism-within-one-node",
-      "templateId": "episode-8-single-node-parallelism",
-      "model": "Selected after compatibility verification",
-      "hardware": "Planned setup — unverified",
-      "runtimes": "vLLM · SGLang"
+      "model": "Qwen3-30B-A3B; BF16",
+      "hardware": "Two H100 SXM 80 GB GPUs on one host",
+      "runtimes": "SGLang 0.5.23; public aggregate replay only",
+      "guide": "episodes/08-parallelism-within-one-node/README.md",
+      "publicExecution": "aggregate_replay_only"
     },
     {
       "id": "episode-9",
@@ -179,15 +180,15 @@
       "id": "episode-10",
       "number": 10,
       "previousNumber": 14,
-      "title": "Parallelism across nodes",
-      "summary": "Preserved two-host study: compare TP2 within bridged NVLink against TP2 across InfiniBand using two hosts with two RTX A6000 GPUs each. Exact topology and provider availability remain unverified.",
-      "status": "planned",
-      "evidence": "Planned — no measurements",
-      "roadmapAnchor": "10-parallelism-across-nodes",
-      "templateId": "episode-9-multi-node-parallelism",
-      "model": "Selected in planner",
-      "hardware": "Two hosts with two RTX A6000 48 GB each; topology unverified",
-      "runtimes": "vLLM · SGLang"
+      "title": "KV-cache correctness diagnostics",
+      "summary": "Qwen3-32B/H200 recorded 247 correct of 352 measured requests; BF16 validation46/64 and acceptance5/8 versus FP8 acceptance4/8 failed qualification. Confirmation was unoffered; no optimization win.",
+      "status": "available",
+      "evidence": "Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; qualification failed",
+      "roadmapAnchor": "10-kv-cache-correctness-diagnostics",
+      "model": "Qwen3-32B; BF16 weights, BF16 versus FP8 KV cache",
+      "hardware": "One NVIDIA H200",
+      "runtimes": "SGLang; aggregate verification and public instructional fixtures only",
+      "guide": "episodes/10-kv-cache-correctness/README.md"
     },
     {
       "id": "episode-11",
@@ -275,7 +276,16 @@
     }
   ],
   "planningRevision": {
-    "date": "2026-12-04",
-    "reason": "Episode09 KV-cache quantization replaces the unavailable two-host study; preserve that study at Episode10 and retire the planned disaggregation duplicate already covered by recorded Episode07. Historical study identities and evidence remain unchanged."
-  }
+    "date": "2026-12-13",
+    "reason": "Episode07 records prefill/decode disaggregation; Episode08 records within-node parallelism; Episode09 records KV-cache quantization; Episode10 records the separate KV-cache correctness diagnostic. Preserve the reviewed two-host design unexecuted in an unnumbered deferred future slot because exact topology and a priced launch window remain unverified. Episodes11–16 retain their existing planned topics. Historical study identities and evidence remain unchanged; recorded availability does not imply public native execution."
+  },
+  "futureQueue": [
+    {
+      "title": "Two-host parallelism",
+      "status": "unexecuted",
+      "slot": "unnumbered deferred future queue",
+      "templateId": "episode-9-multi-node-parallelism",
+      "reason": "Episode10 records the KV-cache correctness diagnostic. Exact two-host topology and a priced launch window remain unverified; Episodes11–16 retain their existing topics. No new execution or paid authority."
+    }
+  ]
 }
