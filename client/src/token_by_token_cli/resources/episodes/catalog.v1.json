@@ -177,11 +177,11 @@
     },
     {
       "episode": 11,
-      "title": "Slurm and Kubernetes orchestration",
-      "question": "How do representative scheduled jobs and long-running services differ operationally?",
-      "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
-      "status": "planned",
-      "evidence": "Planned platform study \u2014 no measurements",
+      "title": "What We Learned from Running LLMs",
+      "question": "Can new prompts start faster while eight replies keep streaming?",
+      "summary": "The Inference Lab finale records first-text waits and streaming pauses for matched cache and prefill profiles.",
+      "status": "recorded",
+      "evidence": "Recorded four-block serving comparison; aggregate arithmetic replay available; no native GPU rerun",
       "load_levels": [
         2,
         4,
@@ -198,7 +198,7 @@
       "question": "How do weights, attention, gradients and optimizer state connect in an inspectable model?",
       "summary": "Trace weights, attention, gradients and optimizer state with a small inspectable model.",
       "status": "planned",
-      "evidence": "Planned companion study \u2014 no measurements",
+      "evidence": "Planned companion study — no measurements",
       "load_levels": [
         1,
         2,
@@ -213,7 +213,7 @@
       "question": "What do adapter methods change under fixed data, budgets and held-out evaluation?",
       "summary": "Compare adapter training with fixed data, budgets and held-out quality evaluation.",
       "status": "planned",
-      "evidence": "Planned companion study \u2014 no measurements",
+      "evidence": "Planned companion study — no measurements",
       "load_levels": [
         1,
         2,
@@ -228,7 +228,7 @@
       "question": "When does a typed decision system outperform or complement an LLM on a labeled contract?",
       "summary": "Compare typed and LLM decision approaches on one versioned labeled task contract.",
       "status": "planned",
-      "evidence": "Planned companion study \u2014 no measurements",
+      "evidence": "Planned companion study — no measurements",
       "load_levels": [
         1,
         2,
@@ -243,7 +243,7 @@
       "question": "Can a release prove accelerator visibility, model loading and bounded memory before traffic?",
       "summary": "Verify reproducible containers, accelerator visibility, model loading and bounded memory behavior.",
       "status": "planned",
-      "evidence": "Planned \u2014 no measurements",
+      "evidence": "Planned — no measurements",
       "load_levels": [
         1,
         2,

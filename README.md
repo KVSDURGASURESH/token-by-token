@@ -32,6 +32,8 @@ limits are tracked in the [local wrapper implementation status](docs/agentbench-
 
 ## Episodes
 
+Season 1 closes with [S1E11: What We Learned from Running LLMs](episodes/11-what-we-learned-from-running-llms/README.md). The website uses S1E01/S2E01 labels; repository paths and numeric CLI identifiers remain stable. [Inside the Model begins at S2E01](https://tokenbytoken.org/seasons/2-inside-the-model/). Slurm, Kubernetes and multi-node studies remain future Systems Lab work.
+
 <!-- BEGIN EPISODE INDEX -->
 | Episode | Experiment | Status | Evidence |
 |---:|---|---|---|
@@ -46,7 +48,7 @@ limits are tracked in the [local wrapper implementation status](docs/agentbench-
 | 8 | [Parallelism within one node](episodes/08-parallelism-within-one-node/README.md) | Available | Recorded seven-pair same-host study; aggregate arithmetic replay available, native rerun not public |
 | 9 | [KV-cache quantization](episodes/09-kv-cache-quantization/README.md) | Available | Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; no quality-preserving benefit established |
 | 10 | [KV-cache correctness diagnostics](episodes/10-kv-cache-correctness/README.md) | Available | Recorded diagnostic result; aggregate arithmetic replay available, native rerun not public; qualification failed |
-| 11 | Slurm and Kubernetes orchestration | Planned | Planned platform study — no measurements |
+| 11 | [What We Learned from Running LLMs](episodes/11-what-we-learned-from-running-llms/README.md) | Available | Recorded four-block serving comparison; aggregate arithmetic replay available; no native GPU rerun |
 | 12 | Model internals: weights to optimization | Planned | Planned companion study — no measurements |
 | 13 | LoRA and QLoRA with held-out evaluation | Planned | Planned companion study — no measurements |
 | 14 | SYSTEM 1 and LLMs on labeled decision tasks | Planned | Planned companion study — no measurements |

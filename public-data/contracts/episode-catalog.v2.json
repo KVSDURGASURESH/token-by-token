@@ -194,15 +194,16 @@
       "id": "episode-11",
       "number": 11,
       "previousNumber": 15,
-      "title": "Slurm and Kubernetes orchestration",
-      "summary": "Compare representative scheduled jobs and long-running services as platform choices, separate from engines.",
-      "status": "planned",
-      "evidence": "Planned platform study — no measurements",
-      "roadmapAnchor": "slurm-and-kubernetes-orchestration",
-      "templateId": "episode-10-orchestration",
-      "model": "Workload selected in planner",
-      "hardware": "Candidate platform resources — unverified",
-      "runtimes": "Platform track"
+      "title": "What We Learned from Running LLMs",
+      "summary": "The Inference Lab finale records first-text waits and streaming pauses for matched cache and prefill profiles.",
+      "status": "available",
+      "evidence": "Recorded four-block serving comparison; aggregate arithmetic replay available; no native GPU rerun",
+      "roadmapAnchor": "what-we-learned-from-running-llms",
+      "model": "Qwen3-30B-A3B · BF16",
+      "hardware": "1 × NVIDIA H200",
+      "runtimes": "SGLang 0.5.21",
+      "guide": "episodes/11-what-we-learned-from-running-llms/README.md",
+      "publicExecution": "aggregate_replay_only"
     },
     {
       "id": "episode-12",
@@ -286,6 +287,14 @@
       "slot": "unnumbered deferred future queue",
       "templateId": "episode-9-multi-node-parallelism",
       "reason": "Episode10 records the KV-cache correctness diagnostic. Exact two-host topology and a priced launch window remain unverified; Episodes11–16 retain their existing topics. No new execution or paid authority."
+    },
+    {
+      "title": "Slurm and Kubernetes orchestration",
+      "status": "unexecuted",
+      "season": "The Systems Lab",
+      "slot": "unnumbered deferred future queue",
+      "templateId": "episode-10-orchestration",
+      "reason": "S1E11 is the Inference Lab finale. Queueing, GPU allocation, rollout and scaling remain future work."
     }
   ]
 }

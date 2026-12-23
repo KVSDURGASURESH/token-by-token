@@ -99,11 +99,11 @@ The [Episode10 guide](../episodes/10-kv-cache-correctness/README.md) records the
 
 The displaced two-host study is preserved in the unnumbered future queue below.
 
-### 11. Slurm and Kubernetes orchestration
+### 11. What We Learned from Running LLMs
 
-Use Slurm for representative queued batch training, scheduled experiments and tightly coordinated multi-node jobs. Use Kubernetes for representative long-running services, platform APIs, deployment controllers, autoscaling and serving orchestration. Validate GPU discovery and allocation with the NVIDIA GPU Operator/device plugin, then study GitOps-managed KServe and Ray Serve deployment, with operators such as KubeRay managing the relevant cluster lifecycle. Run a metrics-driven autoscaling load test and a controlled scaling incident; use measured SLO capacity and recorded prices to build a capacity plan. Compare these platform choices separately from runtime engines such as vLLM, SGLang and TensorRT-LLM. Treat these as common strengths rather than exclusive boundaries: Kubernetes can schedule training, and Slurm environments can host inference services.
+**S1E11 · The Inference Lab finale — recorded.** The [episode guide](../episodes/11-what-we-learned-from-running-llms/README.md) combines the season's separate findings with a matched prefix-cache/prefill-profile experiment: four main blocks on one H200, Qwen3-30B-A3B BF16 and SGLang 0.5.21. At 512-token chunks with recurring history, cache off/on moved first text from 582.40 to 140.59 ms and added streaming pause from 10.46 to 11.24 ms. Unrelated-history first text stayed near 581 ms. All 128 main burst answers were exact.
 
-**Evidence:** comparable job and service definitions plus an explicit decision based on queue semantics, gang scheduling, topology awareness, failure recovery, service discovery, rollout control and operator burden. Keep platform health evidence separate from engine benchmarks.
+**Evidence:** Client event clocks, paired burst-minus-quiet streaming gaps, block variation, exact answer qualification, effective settings and lifecycle cost through verified deletion. The two chunk profiles also change prefill graph size. The public package replays sanitized aggregate arithmetic; it cannot rerun native GPU measurements. Earlier quality follow-ups and multi-node work remain open.
 
 ### 12. Model internals: weights to optimization
 
@@ -158,4 +158,11 @@ These sources define mechanisms and interfaces. The experiments and acceptance c
 
 **Two-host parallelism — unexecuted:** The reviewed original Episode09 design remains unchanged:two RTX A6000 Ampere48GB GPUs per host, tensor parallelism within a bridged NVLink host versus across hosts with InfiniBand. Exact GPU placement, bridge, transport/link speed and priced availability remain unverified. Its historical template identity and scientific contract remain retained; it has no new assigned numbered slot or run authority. The prefill/decode disaggregation topic remains recorded in Episode07 rather than planned again.
 
-Episode10 records KV-cache correctness diagnostics; the exact two-host topology and priced launch window remain unverified. Episodes11–16 retain their existing planned topics.
+S1E11 closes The Inference Lab. Inside the Model begins at **S2E01** (stable repository identifier 12), followed by S2E02 (13) and S2E03 (14). Historical paths and CLI identifiers remain stable. The Systems Lab is future work; no season number is assigned to it.
+
+### Slurm and Kubernetes orchestration — The Systems Lab, unexecuted
+
+
+Use Slurm for representative queued batch training, scheduled experiments and tightly coordinated multi-node jobs. Use Kubernetes for representative long-running services, platform APIs, deployment controllers, autoscaling and serving orchestration. Validate GPU discovery and allocation with the NVIDIA GPU Operator/device plugin, then study GitOps-managed KServe and Ray Serve deployment, with operators such as KubeRay managing the relevant cluster lifecycle. Run a metrics-driven autoscaling load test and a controlled scaling incident; use measured SLO capacity and recorded prices to build a capacity plan. Compare these platform choices separately from runtime engines such as vLLM, SGLang and TensorRT-LLM. Treat these as common strengths rather than exclusive boundaries: Kubernetes can schedule training, and Slurm environments can host inference services.
+
+**Evidence:** comparable job and service definitions plus an explicit decision based on queue semantics, gang scheduling, topology awareness, failure recovery, service discovery, rollout control and operator burden. Keep platform health evidence separate from engine benchmarks.
